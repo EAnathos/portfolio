@@ -163,9 +163,9 @@ export const projects: Project[] = [
 		description:
 			'Puzzle collaboratif multijoueur en temps reel : on rejoint une partie avec un code, sans compte, et on assemble les pieces ensemble.',
 		imageSvg: puzzleMultiplayerLogo,
-		preview: { kind: 'screenshot', image: puzzleMultiplayerPreview, url: 'puzzle-multiplayer.anathos.me' },
+		preview: { kind: 'screenshot', image: puzzleMultiplayerPreview, url: 'puzzle.anathos.me' },
 		links: [
-			{ type: 'web', url: 'https://puzzle-multiplayer.anathos.me/' },
+			{ type: 'web', url: 'https://puzzle.anathos.me/' },
 			{ type: 'github', url: 'https://github.com/EAnathos/puzzle-multiplayer' }
 		],
 		tags: [
