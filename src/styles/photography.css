@@ -1,36 +1,35 @@
 /*
  * Photography portfolio — scoped design system.
- * A refined evolution of the site's dark identity: warm near-black "lab"
- * surfaces, EB Garamond serif display, and jewel-tone accents drawn from
- * the subjects themselves (Formica green, Allothrombium orange).
+ * The site's deep-blue identity carried into the gallery: night-blue "lab"
+ * surfaces, EB Garamond serif display, and the site's blue accents so the
+ * photographs themselves bring the colour.
  * All tokens are scoped to .photo-page so the rest of the site is untouched.
  */
 
 .photo-page {
-	/* Warm near-black surfaces (diffuser / lab bench in low light) */
-	--p-bg-0: #0a0c0a;
-	--p-bg-1: #0f120e;
-	--p-surface: rgba(20, 24, 18, 0.72);
-	--p-surface-solid: #14180f;
-	--p-line: rgba(180, 200, 150, 0.14);
-	--p-line-strong: rgba(180, 200, 150, 0.3);
+	/* Night-blue surfaces (same family as the main site) */
+	--p-bg-0: #040817;
+	--p-bg-1: #07112a;
+	--p-surface: rgba(8, 18, 43, 0.72);
+	--p-surface-solid: #0a1638;
+	--p-line: rgba(127, 146, 185, 0.16);
+	--p-line-strong: rgba(127, 146, 185, 0.32);
 
-	/* Warm off-white inks */
-	--p-ink-0: #f2efe4;
-	--p-ink-1: #c7c8b6;
-	--p-ink-2: #8b8d78;
+	/* Cool off-white inks */
+	--p-ink-0: #e9f0ff;
+	--p-ink-1: #b6c4e6;
+	--p-ink-2: #7f92b9;
 
-	/* Jewel tones from cuticle & exoskeleton */
-	--p-green: #4a7c33; /* Formica cuticle */
-	--p-green-soft: rgba(74, 124, 51, 0.5);
-	--p-soil: #8b5a2b; /* soil brown */
-	--p-amber: #d97828; /* Allothrombium sp. — the single highlight */
-	--p-amber-soft: rgba(217, 120, 40, 0.5);
+	/* Site accents */
+	--p-accent: #1b6dff;
+	--p-accent-soft: rgba(27, 109, 255, 0.5);
+	--p-highlight: #2ca6ff; /* the single highlight */
+	--p-highlight-soft: rgba(44, 166, 255, 0.5);
 
 	color: var(--p-ink-0);
 	background:
-		radial-gradient(1100px 620px at 12% -8%, rgba(74, 124, 51, 0.1), transparent 60%),
-		radial-gradient(900px 540px at 92% 6%, rgba(217, 120, 40, 0.08), transparent 55%),
+		radial-gradient(1100px 620px at 12% -8%, rgba(44, 166, 255, 0.12), transparent 60%),
+		radial-gradient(900px 540px at 92% 6%, rgba(10, 61, 154, 0.28), transparent 55%),
 		linear-gradient(160deg, var(--p-bg-0) 0%, var(--p-bg-1) 100%);
 	min-height: 100vh;
 }
@@ -115,7 +114,7 @@
 	bottom: 0;
 	height: 2px;
 	width: 0;
-	background: linear-gradient(90deg, var(--p-amber), var(--p-green));
+	background: linear-gradient(90deg, var(--p-highlight), var(--p-accent));
 	transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -175,7 +174,7 @@
 .photo-card__inner:focus-visible {
 	transform: translateY(-6px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.02);
 	box-shadow: 0 34px 90px rgba(0, 0, 0, 0.6);
-	border-color: var(--p-amber-soft);
+	border-color: var(--p-highlight-soft);
 }
 
 .photo-card__img {
@@ -195,7 +194,7 @@
 	inset-inline: 0;
 	bottom: 0;
 	padding: 2.5rem 1rem 0.9rem;
-	background: linear-gradient(to top, rgba(6, 8, 5, 0.92), transparent);
+	background: linear-gradient(to top, rgba(3, 7, 20, 0.92), transparent);
 	transform: translateZ(30px);
 }
 
@@ -210,7 +209,7 @@
 	font-size: 0.7rem;
 	letter-spacing: 0.18em;
 	text-transform: uppercase;
-	color: rgba(242, 239, 228, 0.7);
+	color: rgba(233, 240, 255, 0.7);
 	font-family: "IBM Plex Mono", monospace;
 	opacity: 0;
 	max-height: 0;
@@ -234,8 +233,8 @@
 	width: 7px;
 	height: 7px;
 	border-radius: 50%;
-	background: var(--p-amber);
-	box-shadow: 0 0 0 3px rgba(217, 120, 40, 0.18);
+	background: var(--p-highlight);
+	box-shadow: 0 0 0 3px rgba(44, 166, 255, 0.18);
 	opacity: 0;
 	transition: opacity 0.4s ease;
 	transform: translateZ(30px);
@@ -282,8 +281,8 @@
 	position: absolute;
 	inset: 0;
 	background:
-		radial-gradient(120% 90% at 50% 60%, transparent 30%, rgba(6, 8, 5, 0.55) 100%),
-		linear-gradient(to top, rgba(6, 8, 5, 0.9) 0%, transparent 45%);
+		radial-gradient(120% 90% at 50% 60%, transparent 30%, rgba(3, 7, 20, 0.55) 100%),
+		linear-gradient(to top, rgba(3, 7, 20, 0.9) 0%, transparent 45%);
 }
 
 .photo-hero__content {
@@ -321,7 +320,7 @@
 	width: 3px;
 	height: clamp(120px, 26vh, 220px);
 	border-radius: 3px;
-	background: rgba(242, 239, 228, 0.2);
+	background: rgba(233, 240, 255, 0.2);
 	overflow: hidden;
 	position: relative;
 }
@@ -331,7 +330,7 @@
 	inset-inline: 0;
 	bottom: 0;
 	height: calc(var(--focus, 0) * 100%);
-	background: linear-gradient(to top, var(--p-amber), var(--p-green));
+	background: linear-gradient(to top, var(--p-highlight), var(--p-accent));
 	transition: height 0.15s linear;
 }
 
@@ -380,7 +379,7 @@
 }
 
 .photo-dialog::backdrop {
-	background: rgba(4, 6, 3, 0.8);
+	background: rgba(2, 5, 16, 0.8);
 	backdrop-filter: blur(6px);
 }
 
@@ -409,7 +408,7 @@
 	position: relative;
 	display: grid;
 	place-items: center;
-	background: #060805;
+	background: #030714;
 	padding: 1rem;
 	min-height: 0;
 }
@@ -455,15 +454,15 @@
 	place-items: center;
 	border-radius: 50%;
 	border: 1px solid var(--p-line-strong);
-	background: rgba(10, 12, 9, 0.7);
+	background: rgba(5, 10, 28, 0.7);
 	color: var(--p-ink-0);
 	cursor: pointer;
 	transition: border-color 0.3s ease, background 0.3s ease;
 }
 
 .photo-dialog__nav:hover {
-	border-color: var(--p-amber);
-	background: rgba(217, 120, 40, 0.18);
+	border-color: var(--p-highlight);
+	background: rgba(44, 166, 255, 0.18);
 }
 
 .photo-dialog__nav--prev { left: 0.9rem; }
@@ -497,8 +496,8 @@
 }
 
 .photo-chip:hover {
-	border-color: var(--p-amber);
-	background: rgba(217, 120, 40, 0.14);
+	border-color: var(--p-highlight);
+	background: rgba(44, 166, 255, 0.14);
 }
 
 .photo-cta {
@@ -507,8 +506,8 @@
 	gap: 0.5rem;
 	padding: 0.75rem 1.5rem;
 	border-radius: 999px;
-	background: var(--p-amber);
-	color: #120a02;
+	background: var(--p-highlight);
+	color: #04112b;
 	font-weight: 600;
 	font-size: 0.9rem;
 	transition: filter 0.25s ease, transform 0.25s ease;
@@ -533,7 +532,7 @@
 }
 
 .photo-outline:hover {
-	border-color: var(--p-amber);
+	border-color: var(--p-highlight);
 }
 
 .photo-input {
@@ -541,7 +540,7 @@
 	margin-top: 0.5rem;
 	border-radius: 0.9rem;
 	border: 1px solid var(--p-line);
-	background: rgba(10, 12, 9, 0.8);
+	background: rgba(5, 10, 28, 0.8);
 	padding: 0.75rem 1rem;
 	font-size: 0.9rem;
 	color: var(--p-ink-0);
@@ -552,7 +551,7 @@
 }
 
 .photo-input:focus-visible {
-	outline: 2px solid var(--p-amber);
+	outline: 2px solid var(--p-highlight);
 	outline-offset: 1px;
 	border-color: transparent;
 }

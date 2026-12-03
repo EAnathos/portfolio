@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import contribotImage from '../assets/projects/contribot.png';
 import robotFrameworkIcon from '../assets/icons/robot-framework.svg?raw';
 import claudeIcon from '../assets/icons/claude.svg?raw';
 import antIdTrainingLogo from '../assets/projects/ant-id-training.svg?raw';
@@ -7,9 +6,15 @@ import puzzleMultiplayerLogo from '../assets/projects/puzzle-multiplayer.svg?raw
 import seleniumScreenshotLogo from '../assets/projects/selenium-screenshot-compare.svg?raw';
 import scholarWatcherLogo from '../assets/projects/scholar-watcher.svg?raw';
 import fangleafLogo from '../assets/projects/fangleaf.svg?raw';
+import antAnatomyLogo from '../assets/projects/ant-anatomy.svg?raw';
+import sunriseCreaturesLogo from '../assets/projects/sunrise-creatures.svg?raw';
 import fangleafPreview from '../assets/projects/previews/fangleaf.jpg';
 import antIdTrainingPreview from '../assets/projects/previews/ant-id-training.jpg';
 import puzzleMultiplayerPreview from '../assets/projects/previews/puzzle-multiplayer.jpg';
+import antAnatomyPreview from '../assets/projects/previews/ant-anatomy.jpg';
+import sunriseCreaturesPreview from '../assets/projects/previews/sunrise-creatures.jpg';
+import seleniumCompareA from '../assets/projects/previews/selenium-compare-a.jpg';
+import seleniumCompareB from '../assets/projects/previews/selenium-compare-b.jpg';
 import photoGearBodyIcon from '../assets/icons/photo-gear-body.svg?raw';
 import photoGearLensIcon from '../assets/icons/photo-gear-lens.svg?raw';
 import photoGearFlashIcon from '../assets/icons/photo-gear-flash.svg?raw';
@@ -33,15 +38,35 @@ export type ProjectLink = {
 
 /**
  * What the project card shows: a real capture framed in a browser window
- * (scrolls on hover when taller than the frame), or a hand-built HTML mock
- * for projects without a web UI (CLI tools, Discord bots).
+ * (scrolls on hover when taller than the frame), an in-game capture framed in
+ * an app window, a before/after slider over two real renders, or a hand-built
+ * HTML mock for projects without a UI (Discord bots).
  */
 export type ProjectPreview =
 	| { kind: 'screenshot'; image: ImageMetadata; url: string }
-	| { kind: 'compare' }
-	| { kind: 'discord'; variant: 'scholar' | 'contribot' };
+	| { kind: 'window'; image: ImageMetadata; title: string }
+	| {
+			kind: 'compare';
+			before: ImageMetadata;
+			after: ImageMetadata;
+			labels: [string, string];
+			badge: string;
+	  }
+	| { kind: 'discord'; variant: 'scholar' };
+
+export type ProjectId =
+	| 'fangleaf'
+	| 'antAnatomy'
+	| 'antid'
+	| 'puzzle'
+	| 'sunriseCreatures'
+	| 'seleniumScreenshot'
+	| 'scholarWatcher';
 
 export type Project = {
+	id: ProjectId;
+	/** Kept in the data but not shown on the site (e.g. offline for now). */
+	hidden?: boolean;
 	title: string;
 	description: string;
 	image?: ImageMetadata;
@@ -122,6 +147,7 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
 	{
+		id: 'fangleaf',
 		title: 'FangLeaf',
 		description:
 			'Jeu coop en ligne dans le navigateur : chasse, apprivoise et fais evoluer ta meute de monstres, a 4 joueurs par village.',
@@ -141,6 +167,27 @@ export const projects: Project[] = [
 		]
 	},
 	{
+		id: 'antAnatomy',
+		title: 'Ant Anatomy',
+		description:
+			"Atlas anatomique interactif de la fourmi : planches a explorer, modes Trouver, Nommer et Relier, et glossaire.",
+		imageSvg: antAnatomyLogo,
+		preview: { kind: 'screenshot', image: antAnatomyPreview, url: 'ant-anatomy.anathos.me' },
+		links: [
+			{ type: 'web', url: 'https://ant-anatomy.anathos.me/' },
+			{ type: 'github', url: 'https://github.com/EAnathos/ant-anatomy' }
+		],
+		tags: [
+			{ name: 'React', icon: 'devicon-react-original' },
+			{ name: 'TypeScript', icon: 'devicon-typescript-plain' },
+			{ name: 'Vite', icon: 'devicon-vitejs-plain' },
+			{ name: 'SVG' }
+		]
+	},
+	{
+		id: 'antid',
+		// Hors ligne pour le moment : a reactiver quand le service sera remis en place.
+		hidden: true,
 		title: 'Ant-ID Training',
 		description:
 			"Plateforme d entrainement pour identifier les especes de fourmis, avec parcours progressifs.",
@@ -159,6 +206,7 @@ export const projects: Project[] = [
 		]
 	},
 	{
+		id: 'puzzle',
 		title: 'Puzzle Multiplayer',
 		description:
 			'Puzzle collaboratif multijoueur en temps reel : on rejoint une partie avec un code, sans compte, et on assemble les pieces ensemble.',
@@ -176,11 +224,32 @@ export const projects: Project[] = [
 		]
 	},
 	{
+		id: 'sunriseCreatures',
+		title: 'Sunrise Creatures',
+		description:
+			'Serie de mods de creatures natifs en Rust pour Sunrise, la reimplementation de Minecraft : vautour, papillons, cyclope, fees et bien d autres.',
+		imageSvg: sunriseCreaturesLogo,
+		preview: { kind: 'window', image: sunriseCreaturesPreview, title: 'Sunrise · Minecraft 26.3' },
+		links: [{ type: 'github', url: 'https://github.com/EAnathos/sunrise-creatures' }],
+		tags: [
+			{ name: 'Rust', icon: 'devicon-rust-original' },
+			{ name: 'Minecraft' },
+			{ name: 'Modding' }
+		]
+	},
+	{
+		id: 'seleniumScreenshot',
 		title: 'Selenium Screenshot Compare',
 		description:
 			"Outil de regression visuelle : compare le rendu d'un site entre deux versions de Firefox via des scenarios de navigation Selenium.",
 		imageSvg: seleniumScreenshotLogo,
-		preview: { kind: 'compare' },
+		preview: {
+			kind: 'compare',
+			before: seleniumCompareA,
+			after: seleniumCompareB,
+			labels: ['Firefox 152', 'Firefox 128'],
+			badge: '1 diff · 0.016 %'
+		},
 		links: [
 			{ type: 'web', url: 'https://pypi.org/project/selenium-screenshot-compare/' },
 			{ type: 'github', url: 'https://github.com/EAnathos/selenium-screenshot-compare' }
@@ -192,6 +261,7 @@ export const projects: Project[] = [
 		]
 	},
 	{
+		id: 'scholarWatcher',
 		title: 'Scholar Watcher',
 		description:
 			'Bot Discord de veille bibliographique automatisee : surveille Google Scholar et AntCat pour notifier les nouvelles publications.',
@@ -202,20 +272,7 @@ export const projects: Project[] = [
 			{ name: 'TypeScript', icon: 'devicon-typescript-plain' },
 			{ name: 'Discord.js' },
 			{ name: 'Prisma', icon: 'devicon-prisma-plain' },
-			{ name: 'Docker', icon: 'devicon-docker-plain' }
-		]
-	},
-	{
-		title: 'ContriBot',
-		description:
-			'Bot Discord pour animer une communaute, avec systeme de recompenses et tableau de bord admin.',
-		image: contribotImage,
-		preview: { kind: 'discord', variant: 'contribot' },
-		links: [{ type: 'github', url: 'https://github.com/ContriBot-Discord' }],
-		tags: [
-			{ name: 'Node.js', icon: 'devicon-nodejs-plain' },
-			{ name: 'Discord.js' },
-			{ name: 'MongoDB', icon: 'devicon-mongodb-plain' }
+			{ name: 'PostgreSQL', icon: 'devicon-postgresql-plain' }
 		]
 	}
 ];
@@ -256,15 +313,8 @@ export function getLocalizedGear(labels: { body: string; lens: string; flash: st
 	];
 }
 
-export function getLocalizedProjects(
-	descriptions: Record<'fangleaf' | 'antid' | 'puzzle' | 'seleniumScreenshot' | 'scholarWatcher' | 'contribot', string>
-): Project[] {
-	return [
-		{ ...projects[0], description: descriptions.fangleaf },
-		{ ...projects[1], description: descriptions.antid },
-		{ ...projects[2], description: descriptions.puzzle },
-		{ ...projects[3], description: descriptions.seleniumScreenshot },
-		{ ...projects[4], description: descriptions.scholarWatcher },
-		{ ...projects[5], description: descriptions.contribot },
-	];
+export function getLocalizedProjects(descriptions: Record<ProjectId, string>): Project[] {
+	return projects
+		.filter((project) => !project.hidden)
+		.map((project) => ({ ...project, description: descriptions[project.id] }));
 }

@@ -48,24 +48,21 @@ export const translations = {
 			featured: 'À la une',
 			mocks: {
 				capture: "Capture d'écran de",
-				compare_sr: 'Illustration : comparaison de deux rendus d’une page avec les différences encadrées',
+				compare_sr: 'Comparaison réelle de deux rendus de anathos.me, sous Firefox 152 et Firefox 128, avec la différence détectée encadrée',
 				scholar_sr: 'Illustration : notification Discord d’une nouvelle publication',
-				contribot_sr: 'Illustration : commande Discord de récompense quotidienne',
 				scholar_channel: 'veille-biblio',
 				scholar_title: 'Nouvelle publication détectée',
 				scholar_source: 'Source',
 				scholar_watch: 'Taxons suivis',
 				scholar_typing: 'Scholar Watcher surveille…',
-				contribot_channel: 'récompenses',
-				contribot_title: 'Récompense quotidienne',
-				contribot_streak: 'Série de 7 jours · prochain palier 500 pts',
-				contribot_typing: 'ContriBot met à jour le classement…',
 			},
 			descriptions: {
 				fangleaf:
 					"Jeu coop en ligne dans le navigateur, jusqu'à 4 joueurs par village : on chasse, on apprivoise et on fait évoluer sa meute de monstres. Serveur autoritaire en WebSocket, rendu Canvas 2D sans aucune image.",
-				contribot:
-					'Bot Discord pour animer une communauté, avec système de récompenses et tableau de bord admin.',
+				antAnatomy:
+					"Atlas anatomique interactif de la fourmi : des planches à explorer structure par structure, des modes Trouver, Nommer et Relier pour s'entraîner, et un glossaire sourcé. En français et en anglais.",
+				sunriseCreatures:
+					'Série de mods de créatures natifs écrits en Rust pour Sunrise, la réimplémentation de Minecraft : vautour à chevaucher, papillons, cyclope, fées, éléphant… avec modèles, animations, sons et un bestiaire en jeu.',
 				antid:
 					"Plateforme d'entraînement pour identifier les espèces de fourmis, avec parcours progressifs.",
 				puzzle:
@@ -193,24 +190,21 @@ export const translations = {
 			featured: 'Featured',
 			mocks: {
 				capture: 'Screenshot of',
-				compare_sr: 'Illustration: two renders of a page compared, with differences outlined',
+				compare_sr: 'A real comparison of two renders of anathos.me, in Firefox 152 and Firefox 128, with the detected difference outlined',
 				scholar_sr: 'Illustration: Discord notification about a new publication',
-				contribot_sr: 'Illustration: daily reward Discord command',
 				scholar_channel: 'literature-watch',
 				scholar_title: 'New publication detected',
 				scholar_source: 'Source',
 				scholar_watch: 'Watched taxa',
 				scholar_typing: 'Scholar Watcher is watching…',
-				contribot_channel: 'rewards',
-				contribot_title: 'Daily reward',
-				contribot_streak: '7-day streak · next tier 500 pts',
-				contribot_typing: 'ContriBot is updating the leaderboard…',
 			},
 			descriptions: {
 				fangleaf:
 					'Online co-op browser game, up to 4 players per village: hunt, tame and evolve your pack of monsters. Authoritative WebSocket server, Canvas 2D rendering with no image assets.',
-				contribot:
-					'Discord bot to engage a community, with a rewards system and an admin dashboard.',
+				antAnatomy:
+					'Interactive atlas of ant anatomy: plates to explore structure by structure, Find, Name and Match modes to practise, and a sourced glossary. In French and English.',
+				sunriseCreatures:
+					'A series of native creature mods written in Rust for Sunrise, the Minecraft reimplementation: a rideable vulture, butterflies, a cyclops, fairies, an elephant… with their own models, animations, sounds and an in-game bestiary.',
 				antid: 'Training platform to identify ant species, with progressive learning paths.',
 				puzzle:
 					'A real-time collaborative multiplayer puzzle: join a game with a code, no account needed, and assemble the pieces together.',
