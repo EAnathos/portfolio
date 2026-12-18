@@ -57,8 +57,6 @@ export const translations = {
 				scholar_typing: 'Scholar Watcher surveille…',
 			},
 			descriptions: {
-				fangleaf:
-					"Jeu coop en ligne dans le navigateur, jusqu'à 4 joueurs par village : on chasse, on apprivoise et on fait évoluer sa meute de monstres. Serveur autoritaire en WebSocket, rendu Canvas 2D sans aucune image.",
 				antAnatomy:
 					"Atlas anatomique interactif de la fourmi : des planches à explorer structure par structure, des modes Trouver, Nommer et Relier pour s'entraîner, et un glossaire sourcé. En français et en anglais.",
 				sunriseCreatures:
@@ -199,8 +197,6 @@ export const translations = {
 				scholar_typing: 'Scholar Watcher is watching…',
 			},
 			descriptions: {
-				fangleaf:
-					'Online co-op browser game, up to 4 players per village: hunt, tame and evolve your pack of monsters. Authoritative WebSocket server, Canvas 2D rendering with no image assets.',
 				antAnatomy:
 					'Interactive atlas of ant anatomy: plates to explore structure by structure, Find, Name and Match modes to practise, and a sourced glossary. In French and English.',
 				sunriseCreatures:

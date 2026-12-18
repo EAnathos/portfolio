@@ -5,10 +5,8 @@ import antIdTrainingLogo from '../assets/projects/ant-id-training.svg?raw';
 import puzzleMultiplayerLogo from '../assets/projects/puzzle-multiplayer.svg?raw';
 import seleniumScreenshotLogo from '../assets/projects/selenium-screenshot-compare.svg?raw';
 import scholarWatcherLogo from '../assets/projects/scholar-watcher.svg?raw';
-import fangleafLogo from '../assets/projects/fangleaf.svg?raw';
 import antAnatomyLogo from '../assets/projects/ant-anatomy.svg?raw';
 import sunriseCreaturesLogo from '../assets/projects/sunrise-creatures.svg?raw';
-import fangleafPreview from '../assets/projects/previews/fangleaf.jpg';
 import antIdTrainingPreview from '../assets/projects/previews/ant-id-training.jpg';
 import puzzleMultiplayerPreview from '../assets/projects/previews/puzzle-multiplayer.jpg';
 import antAnatomyPreview from '../assets/projects/previews/ant-anatomy.jpg';
@@ -55,7 +53,6 @@ export type ProjectPreview =
 	| { kind: 'discord'; variant: 'scholar' };
 
 export type ProjectId =
-	| 'fangleaf'
 	| 'antAnatomy'
 	| 'antid'
 	| 'puzzle'
@@ -146,26 +143,6 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const projects: Project[] = [
-	{
-		id: 'fangleaf',
-		title: 'FangLeaf',
-		description:
-			'Jeu coop en ligne dans le navigateur : chasse, apprivoise et fais evoluer ta meute de monstres, a 4 joueurs par village.',
-		imageSvg: fangleafLogo,
-		preview: { kind: 'screenshot', image: fangleafPreview, url: 'fangleaf.anathos.me' },
-		links: [
-			{ type: 'web', url: 'https://fangleaf.anathos.me/' },
-			{ type: 'github', url: 'https://github.com/EAnathos/Fangleaf' }
-		],
-		tags: [
-			{ name: 'TypeScript', icon: 'devicon-typescript-plain' },
-			{ name: 'Node.js', icon: 'devicon-nodejs-plain' },
-			{ name: 'Vite', icon: 'devicon-vitejs-plain' },
-			{ name: 'Supabase', icon: 'devicon-supabase-plain' },
-			{ name: 'WebSocket' },
-			{ name: 'Canvas 2D' }
-		]
-	},
 	{
 		id: 'antAnatomy',
 		title: 'Ant Anatomy',

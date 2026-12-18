@@ -16,15 +16,8 @@ const filters = [...tagCounts.entries()]
 	.filter(([, count]) => count >= 2)
 	.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
-// Bento layout: a full-width featured card, a row of three, then a row of two.
-const layout = [
-	'md:col-span-6',
-	'md:col-span-3 lg:col-span-2',
-	'md:col-span-3 lg:col-span-2',
-	'md:col-span-3 lg:col-span-2',
-	'md:col-span-3',
-	'md:col-span-6 lg:col-span-3'
-];
+// Bento layout: a full-width featured card, then two rows of two.
+const layout = ['md:col-span-6', 'md:col-span-3', 'md:col-span-3', 'md:col-span-3', 'md:col-span-3'];
 ---
 
 <section id="projets" class="relative z-10 mx-auto w-full max-w-6xl px-6 pb-24" data-projects data-results-label={t.projects.results}>
