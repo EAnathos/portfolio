@@ -18,8 +18,9 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           passphrase: ${{ secrets.SSH_KEY_PASS }}
           script: |
+            set -e
             cd ~/eanathos/portfolio
             git pull
-            npm install
+            npm ci --no-audit --no-fund
             npm run build
             pm2 restart portfolio
