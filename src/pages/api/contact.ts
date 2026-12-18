@@ -75,7 +75,8 @@ export const POST: APIRoute = async ({ request }) => {
         </body>
       </html>
     `;
-    await resend.emails.send({
+    // Resend reports API failures in `error` instead of throwing.
+    const { error } = await resend.emails.send({
       from: fromAddress,
       to: [toAddress],
       subject: `[Portfolio] ${payload.subject}`,
@@ -83,6 +84,17 @@ export const POST: APIRoute = async ({ request }) => {
       html,
       text: `Email: ${payload.email}\nSujet: ${payload.subject}\n\n${payload.message}`,
     });
+
+    if (error) {
+      console.error("Resend error", error);
+      return new Response(
+        JSON.stringify({ message: "Erreur lors de l'envoi." }),
+        {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        },
+      );
+    }
 
     return new Response(JSON.stringify({ message: "Message envoye." }), {
       status: 200,
