@@ -1,11 +1,78 @@
 ---
-import type { Translations } from '../../i18n/translations';
-const { t } = Astro.props as { t: Translations };
+import { Image } from 'astro:assets';
+import antLeft from '../../assets/footer/ant-left.webp';
+import antRight from '../../assets/footer/ant-right.webp';
+import { localePath, type Translations } from '../../i18n/translations';
+
+interface Props {
+	t: Translations;
+	/** Short version, without the two ants. */
+	compact?: boolean;
+}
+
+const { t, compact = false } = Astro.props;
 ---
 
-<footer class="relative z-10 border-t border-[rgba(44,166,255,0.12)]">
-	<div class="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-6 py-6 text-sm text-[color:var(--ink-2)] md:flex-row">
-		<p>{t.footer.rights}</p>
-		<p><a href="mailto:eanathos@gmail.com" class="transition hover:text-[color:var(--ink-0)]">eanathos@gmail.com</a></p>
+<footer data-group>
+	{!compact && (
+		<>
+			<div class="ants">
+				<Image src={antLeft} alt="" width={580} data-move="walkin" />
+				<Image src={antRight} alt="" width={580} data-move="walkout" />
+			</div>
+			<p class="display title bye" data-move="rise">{t.footer.bye}</p>
+		</>
+	)}
+	<div class:list={['bar', { ruled: !compact }]}>
+		<span>© 2026 EAnathos</span>
+		{compact && <a href={localePath(t.lang, '/')}>{t.footer.home}</a>}
+		<a href="mailto:eanathos@gmail.com">eanathos@gmail.com</a>
+		<a href="https://github.com/EAnathos">GitHub</a>
+		<a href="https://www.instagram.com/anathos_microcosmos/">Instagram</a>
+		<a href="#top">{t.footer.top}</a>
 	</div>
 </footer>
+
+<style>
+	footer {
+		overflow: hidden;
+		padding: 20px var(--gutter);
+		background: var(--blue);
+	}
+
+	.ants {
+		display: flex;
+		justify-content: center;
+		align-items: flex-end;
+		gap: 1vw;
+		padding-top: 20px;
+	}
+
+	.ants img {
+		width: min(40vw, 290px);
+	}
+
+	.bye {
+		margin: 20px 0 32px;
+		text-align: center;
+	}
+
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 4px 28px;
+		font-weight: 600;
+	}
+
+	.ruled {
+		padding-top: 18px;
+		border-top: 3px solid var(--ink);
+	}
+
+	.bar > * {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+	}
+</style>

@@ -1,0 +1,106 @@
+---
+/** A 4 × 3 jigsaw cut in CSS: four pieces are loose until the button is pressed. */
+import { getImage } from 'astro:assets';
+import { getPhoto } from '../../data/photography';
+
+const picture = await getImage({ src: getPhoto('Lepidoptera').image, width: 1100 });
+
+type Point = [number, number];
+
+// Tab direction on each inner edge: 1 bulges right/down, -1 left/up.
+const VERTICAL = [[1, -1, 1], [-1, 1, -1], [1, 1, -1]];
+const HORIZONTAL = [[1, -1, 1, -1], [-1, 1, 1, -1]];
+/** Offset (% of the piece) and rotation of the loose pieces. */
+const LOOSE: Record<number, [number, number, number]> = {
+	2: [14, -34, 16],
+	5: [-46, 34, -22],
+	7: [22, 30, 12],
+	8: [-26, 26, -14]
+};
+
+function edge([ax, ay]: Point, [bx, by]: Point, side: number): Point[] {
+	const dx = bx - ax;
+	const dy = by - ay;
+	const at = (along: number, out: number): Point => [
+		ax + dx * along + dy * out * side,
+		ay + dy * along - dx * out * side
+	];
+	if (!side) return [at(0, 0)];
+	const tab = Array.from({ length: 15 }, (_, i) => {
+		const angle = ((-143 + (286 * i) / 14) * Math.PI) / 180;
+		return at(0.5 + Math.sin(angle) * 0.105, 0.125 + Math.cos(angle) * 0.105);
+	});
+	return [at(0, 0), at(0.43, 0), ...tab, at(0.57, 0)];
+}
+
+// Each piece box is 1.5 cells wide, to leave room for the tabs.
+const percent = (value: number) => `${(((value + 0.25) / 1.5) * 100).toFixed(2)}%`;
+
+const pieces = Array.from({ length: 12 }, (_, index) => {
+	const row = Math.floor(index / 4);
+	const col = index % 4;
+	const outline = [
+		...edge([0, 0], [1, 0], row ? -HORIZONTAL[row - 1][col] : 0),
+		...edge([1, 0], [1, 1], col < 3 ? VERTICAL[row][col] : 0),
+		...edge([1, 1], [0, 1], row < 2 ? HORIZONTAL[row][col] : 0),
+		...edge([0, 1], [0, 0], col ? -VERTICAL[row][col - 1] : 0)
+	];
+	const loose = LOOSE[index];
+	return {
+		box: [
+			`left:${col * 25 - 6.25}%`,
+			`top:${(row * 100) / 3 - 100 / 12}%`,
+			`clip-path:polygon(${outline.map(([x, y]) => `${percent(x)} ${percent(y)}`).join(',')})`,
+			loose && `--loose:translate(${loose[0]}%,${loose[1]}%) rotate(${loose[2]}deg)`
+		]
+			.filter(Boolean)
+			.join(';'),
+		image: `left:${(-(col - 0.25) / 1.5) * 100}%;top:${(-(row - 0.25) / 1.5) * 100}%`
+	};
+});
+---
+
+<div class="puzzle" id="puzzle" aria-hidden="true">
+	{pieces.map((piece) => (
+		<div class="piece" style={piece.box} data-move="scatter">
+			<img src={picture.src} alt="" loading="lazy" style={piece.image} />
+		</div>
+	))}
+</div>
+
+<style>
+	.puzzle {
+		position: relative;
+		justify-self: center;
+		width: 100%;
+		max-width: 560px;
+		aspect-ratio: 4 / 3;
+		background: #2a241e;
+	}
+
+	.piece {
+		position: absolute;
+		overflow: hidden;
+		width: 37.5%;
+		height: 50%;
+		transform: var(--loose, none);
+	}
+
+	.puzzle.done .piece {
+		transform: none;
+	}
+
+	.piece img {
+		position: absolute;
+		max-width: none;
+		width: 266.667%;
+		height: 200%;
+		object-fit: cover;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.piece {
+			transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+		}
+	}
+</style>

@@ -1,11 +1,18 @@
 # Portfolio EAnathos
 
-Portfolio personnel construit avec **[Astro](https://docs.astro.build/)** et **[Tailwind CSS](https://tailwindcss.com/docs/)**. Le site presente mes projets, competences, et une section photo.
+Portfolio personnel construit avec **[Astro](https://docs.astro.build/)**, en français et en anglais. Le site presente mes projets, competences, et une section photo.
 
 ## Apercu
 
-- Site one-page avec sections A propos, Competences, Projets, Photo, Contact.
-- Hero et cartes personnalisees dans un theme spatial bleu.
+- Accueil : A propos, Stack, Projets, Photo, Contact.
+- Photographie : une fiche par sujet, la page prend les couleurs de la photo choisie.
+
+## Modifier le contenu
+
+- **Tampon « Embauché ! »** : `jobStatus` dans `src/data/portfolioData.ts` (`'hired'` ou `'looking'`). Change aussi le texte sous le bouton de l'accueil.
+- **Stack et projets** : `src/data/portfolioData.ts`.
+- **Photos** : deposer le fichier dans `src/assets/photography/`, puis completer la fiche et la couleur dans `src/data/photography.ts`.
+- **Textes** : `src/i18n/translations.ts`.
 
 ## Structure du projet
 

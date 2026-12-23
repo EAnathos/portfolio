@@ -1,22 +1,128 @@
 ---
-import type { SkillGroup } from '../../data/portfolioData';
+import { Image } from 'astro:assets';
+import { getPhoto } from '../../data/photography';
+import { skillGroups } from '../../data/portfolioData';
 import type { Translations } from '../../i18n/translations';
-import SkillGroupCard from '../cards/SkillGroupCard.astro';
 
-const { groups, t } = Astro.props as { groups: SkillGroup[]; t: Translations };
+interface Props {
+	t: Translations;
+}
+
+const { t } = Astro.props;
+const caterpillar = getPhoto('Malacosoma neustria');
 ---
 
-<section id="competences" class="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20">
-	<div class="fade-up flex items-center justify-between">
-		<div>
-			<p class="text-xs uppercase tracking-[0.35em] text-[color:var(--ink-2)]">{t.skills.label}</p>
-			<h2 class="mt-3 text-3xl font-semibold">{t.skills.title}</h2>
-		</div>
-		<p class="hidden text-sm text-[color:var(--ink-2)] md:block">{t.skills.evolving}</p>
+<section id="competences">
+	<div class="head" data-group>
+		<h2 class="display title" data-move="rise">{t.skills.title}</h2>
+		<p set:html={t.skills.intro} />
 	</div>
-	<div class="mt-10 grid gap-6 md:grid-cols-2">
-		{groups.map((group) => (
-			<SkillGroupCard group={group} />
+	<div class="caterpillar" data-group>
+		<Image
+			src={caterpillar.image}
+			alt={t.skills.image_alt}
+			widths={[800, 1500, 2200]}
+			sizes="100vw"
+			data-move="left"
+		/>
+	</div>
+	<div class="stripes" data-group>
+		{skillGroups.map((group, index) => (
+			<div class="stripe" data-move={index % 2 ? 'right' : 'left'}>
+				<h3>{t.skills.groups[group.id]}</h3>
+				<ul>
+					{group.items.map((item) => (
+						<li>
+							<a href={item.url} class="display stretch">{item.name}</a>
+						</li>
+					))}
+				</ul>
+			</div>
 		))}
 	</div>
 </section>
+
+<style>
+	.head {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding: 64px var(--gutter) 32px;
+	}
+
+	.head p {
+		max-width: 760px;
+	}
+
+	.caterpillar {
+		overflow: hidden;
+		background: #0b2a0c;
+	}
+
+	.caterpillar img {
+		width: 100%;
+		height: clamp(170px, 26vw, 368px);
+		object-fit: cover;
+		object-position: 50% 50%;
+	}
+
+	.stripes {
+		overflow: hidden;
+	}
+
+	.stripe {
+		display: grid;
+		grid-template-columns: 1fr 4fr;
+		gap: 4px 32px;
+		align-items: center;
+		padding: 14px var(--gutter);
+	}
+
+	.stripe:nth-child(1),
+	.stripe:nth-child(5) {
+		background: var(--ink);
+		color: var(--paper);
+	}
+
+	.stripe:nth-child(2) {
+		background: var(--orange);
+	}
+
+	.stripe:nth-child(3) {
+		background: var(--blue);
+	}
+
+	.stripe:nth-child(4) {
+		background: var(--gold);
+	}
+
+	h3 {
+		font-size: 18px;
+		font-weight: 600;
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 28px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-size: clamp(24px, 2.45vw, 38px);
+		font-weight: 800;
+		line-height: 1.15;
+		text-decoration: none;
+	}
+
+	@media (max-width: 899px) {
+		.stripe {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
