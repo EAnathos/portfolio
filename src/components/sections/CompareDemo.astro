@@ -18,7 +18,7 @@ const text = Astro.props.t.projects.seleniumScreenshot;
 		<Image src={after} alt={text.after_alt} class="after" />
 		<div class="handle" aria-hidden="true"></div>
 	</div>
-	<div class="versions"><span>Firefox 152</span><span>Firefox 128</span></div>
+	<div class="versions"><span>Firefox 160</span><span>Firefox 128</span></div>
 	<input type="range" min="0" max="100" value="50" autocomplete="off" aria-label={text.slider} />
 </div>
 
@@ -51,7 +51,8 @@ const text = Astro.props.t.projects.seleniumScreenshot;
 		left: var(--cut);
 		width: 6px;
 		margin-left: -3px;
-		background: var(--orange);
+		background: var(--ink);
+		box-shadow: 0 0 0 2px var(--paper);
 	}
 
 	.versions {
