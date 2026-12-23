@@ -3,7 +3,8 @@
  *
  * Markup: a `[data-group]` wraps elements marked `[data-move="rise|up|…"]`.
  * Groups below the fold are armed (paused on their first frame) and play once
- * when scrolled into view. Nothing is hidden without JavaScript, and nothing
+ * when scrolled into view; `data-group="late"` waits until the group reaches the
+ * middle of the screen, for moves that must be seen. Nothing is hidden without JavaScript, and nothing
  * moves under `prefers-reduced-motion`. The first screen is animated in CSS
  * (`.enter-*` in global.css) to avoid a flash before this script runs.
  */
@@ -36,7 +37,7 @@ const MOVES: Record<string, Move> = {
 	walkout: { from: { transform: 'translateX(60vw) rotate(5deg)' }, duration: 1700, easing: EASE },
 	scatter: { duration: 900, easing: BACK, stagger: 45 },
 	// The stamp hits the card once it has landed, and the card takes the blow.
-	stamp: { from: { transform: 'scale(3.2) rotate(-16deg)', opacity: 0 }, duration: 240, easing: 'cubic-bezier(.7,0,1,.6)', delay: 1150 },
+	stamp: { from: { transform: 'scale(3.2) rotate(-16deg)', opacity: 0 }, duration: 300, easing: 'cubic-bezier(.7,0,1,.6)', delay: 1200 },
 	jolt: {
 		frames: [
 			{ transform: 'none' },
@@ -46,7 +47,7 @@ const MOVES: Record<string, Move> = {
 		],
 		duration: 340,
 		easing: 'ease-out',
-		delay: 1390
+		delay: 1500
 	}
 };
 
@@ -87,31 +88,41 @@ export function play(el: HTMLElement, index = 0, paused = false) {
 
 export function startMotion() {
 	const groups = new Map<Element, Animation[]>();
-	const observer = new IntersectionObserver(
-		(entries) => {
-			for (const { isIntersecting, target } of entries) {
-				if (!isIntersecting) continue;
-				groups.get(target)?.forEach((animation) => animation.play());
-				groups.delete(target);
-				observer.unobserve(target);
-			}
-		},
-		{ rootMargin: '0px 0px -16% 0px' }
-	);
+	const trigger = (bottomMargin: number) => {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const { isIntersecting, target } of entries) {
+					if (!isIntersecting) continue;
+					groups.get(target)?.forEach((animation) => animation.play());
+					groups.delete(target);
+					observer.unobserve(target);
+				}
+			},
+			{ rootMargin: `0px 0px -${bottomMargin}% 0px` }
+		);
+		return observer;
+	};
+	const soon = trigger(16);
+	const late = trigger(50);
 
 	const stop = () => {
 		live.forEach((animation) => animation.cancel());
 		live.clear();
 		groups.clear();
-		observer.disconnect();
+		soon.disconnect();
+		late.disconnect();
 	};
 
 	if (!calm.matches) {
 		document.querySelectorAll<HTMLElement>('[data-group]').forEach((group) => {
-			if (group.getBoundingClientRect().top < window.innerHeight) return;
+			const isLate = group.dataset.group === 'late';
+			const line = window.innerHeight * (isLate ? 0.5 : 1);
+			if (group.getBoundingClientRect().top < line) return;
 			const count: Record<string, number> = {};
 			const animations: Animation[] = [];
 			group.querySelectorAll<HTMLElement>('[data-move]').forEach((el) => {
+				// A nested group plays on its own.
+				if (el.closest('[data-group]') !== group) return;
 				const kind = el.dataset.move ?? '';
 				const index = count[kind] ?? 0;
 				count[kind] = index + 1;
@@ -119,7 +130,7 @@ export function startMotion() {
 				if (animation) animations.push(animation);
 			});
 			groups.set(group, animations);
-			observer.observe(group);
+			(isLate ? late : soon).observe(group);
 		});
 	}
 

@@ -56,8 +56,8 @@ export type PhotographyItem = {
  * title derived from the file name).
  *
  * Example of the full shape:
- *   'Formica lugubris': {
- *     authority: 'Zetterstedt, 1838',
+ *   'Lasius platythorax': {
+ *     authority: 'Seifert, 1991',
  *     common: { fr: '…', en: '…' },
  *     location: { fr: '…', en: '…' },
  *     biology: { fr: '…', en: '…' },
@@ -95,14 +95,6 @@ const photographyMeta: Record<string, PhotographyMeta> = {
 		biology: {
 			fr: "Cloporte terrestre de la famille des Armadillidiidae, comme le cloporte commun. Il peut se rouler en boule pour se protéger. Sa carapace porte des rangées de tubercules, d'où son nom (muricatum : hérissé de pointes). Détritivore, il participe à la décomposition de la litière.",
 			en: 'A terrestrial woodlouse of the family Armadillidiidae, like the common pill bug. It can roll into a ball for protection. Its back bears rows of tubercles, hence its name (muricatum: covered in points). As a detritivore, it helps break down leaf litter.'
-		}
-	},
-	'Formica lugubris': {
-		authority: 'Zetterstedt, 1838',
-		common: { fr: 'Fourmi des bois', en: 'Hairy wood ant' },
-		biology: {
-			fr: "Fourmi du groupe des fourmis rousses des bois, surtout présente en montagne et dans les forêts de conifères. Elle bâtit de grands dômes d'aiguilles et peut former des supercolonies de nombreux nids reliés entre eux. Elle chasse de nombreux insectes et élève des pucerons pour leur miellat.",
-			en: 'A member of the red wood ant group, found mostly in mountains and conifer forests. It builds large mounds of needles and can form supercolonies of many interconnected nests. It preys on many insects and tends aphids for their honeydew.'
 		}
 	},
 	Lepidoptera: {
@@ -316,7 +308,6 @@ const photographyPalette: Record<string, [string, string]> = {
 	'Ectatomma brunneum': ['#8CC152', INK],
 	'Atta sexdens': ['#D9A13B', INK],
 	'Dolichoderus bispinosus': ['#93B060', INK],
-	'Formica lugubris': ['#2F4A4C', PAPER],
 	'Malacosoma neustria': ['#F08A24', INK],
 	'Platyrhinus resinosus': ['#C9A24B', INK],
 	'Camponotus lateralis': ['#C9BBA6', INK],
