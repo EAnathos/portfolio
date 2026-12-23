@@ -50,6 +50,8 @@ const { t } = Astro.props;
 		grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
 		gap: 56px 72px;
 		align-items: center;
+		/* The stamp starts oversized: it must not widen the page */
+		overflow-x: clip;
 		padding: 72px var(--gutter);
 		background: var(--orange);
 	}

@@ -22,7 +22,7 @@ const ant = getPhoto('Cataglyphis sp. gr. bicolor');
 		src={ant.image}
 		alt={t.hero.image_alt}
 		widths={[800, 1400, 2200]}
-		sizes="(max-width: 899px) 110vw, 70vw"
+		sizes="(max-width: 899px) 100vw, 70vw"
 		loading="eager"
 		fetchpriority="high"
 	/>
@@ -43,9 +43,10 @@ const ant = getPhoto('Cataglyphis sp. gr. bicolor');
 
 <style>
 	.hero {
+		/* Fills the first screen together with the header (one or two rows) */
+		--header: 84px;
 		position: relative;
-		overflow: hidden;
-		min-height: clamp(560px, 54vw, 815px);
+		min-height: calc(100svh - var(--header));
 		padding: 12px var(--gutter) 0;
 		background: var(--sand);
 	}
@@ -68,12 +69,13 @@ const ant = getPhoto('Cataglyphis sp. gr. bicolor');
 		margin-bottom: -0.2em;
 	}
 
-	/* The sand of the photo fades into the background */
+	/* Never taller than the screen nor wider than its box: the photo is not
+	   cropped, signature included. Its sand fades into the background. */
 	.ant {
 		position: absolute;
-		right: -4%;
+		right: 0;
 		bottom: 0;
-		width: 70%;
+		width: min(70%, 100svh * 4 / 3);
 		mask:
 			linear-gradient(90deg, transparent, #000 26%),
 			linear-gradient(transparent, #000 24%);
@@ -111,14 +113,21 @@ const ant = getPhoto('Cataglyphis sp. gr. bicolor');
 
 		.ant {
 			position: static;
+			order: 1;
 			width: calc(100% + 2 * var(--gutter));
 			max-width: none;
-			margin: -12px calc(-1 * var(--gutter)) 0;
-			mask: linear-gradient(transparent, #000 22%, #000 80%, transparent);
+			margin: auto calc(-1 * var(--gutter)) 0;
+			mask: linear-gradient(transparent, #000 22%);
 		}
 
 		.intro {
-			padding-top: 12px;
+			padding: 24px 0 0;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.hero {
+			--header: 132px;
 		}
 	}
 </style>

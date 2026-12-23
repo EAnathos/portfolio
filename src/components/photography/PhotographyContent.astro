@@ -99,7 +99,7 @@ const filters = [
 			{photographyItems.map((item, index) => (
 				<button
 					type="button"
-					class:list={['tile', { big: index === 0, tall: item.portrait }]}
+					class:list={['tile', { big: index === 0, tall: item.portrait, wide: item.key === 'Camponotus lateralis' }]}
 					style={`background:${item.background};color:${item.text}`}
 					data-specimen={index}
 					data-collection={item.collection}
@@ -251,7 +251,7 @@ const filters = [
 		flex: 2 1 600px;
 		min-width: 0;
 		width: 100%;
-		height: clamp(280px, 50vw, 720px);
+		height: clamp(280px, 50vw, max(720px, 100svh));
 		background: #030303;
 		object-fit: cover;
 	}
@@ -380,7 +380,8 @@ const filters = [
 	}
 
 	@media (min-width: 700px) {
-		.big {
+		.big,
+		.wide {
 			grid-column: span 2;
 		}
 
@@ -390,9 +391,15 @@ const filters = [
 		}
 
 		.big img,
-		.tall img {
+		.tall img,
+		.wide img {
 			flex-basis: 0;
 		}
+	}
+
+	/* Crop away from the signature */
+	.big img {
+		object-position: right;
 	}
 
 	#contact {
