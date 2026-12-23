@@ -24,6 +24,8 @@ export function localize(value: Localized | undefined, lang: 'fr' | 'en'): strin
  * `photographyMeta` below for the shape and an example entry.
  */
 export type PhotographyMeta = {
+	/** Displayed name, when it differs from the file name (two photos of one taxon). */
+	title?: string;
 	/** Taxonomic authority, e.g. "Latreille, 1812". */
 	authority?: string;
 	/** Common name, shown as a secondary label. */
@@ -34,29 +36,18 @@ export type PhotographyMeta = {
 	biology?: Localized;
 	/** iNaturalist observation URL. */
 	inaturalist?: string;
-	/** Instagram post URL. */
-	instagram?: string;
-	/** Scientific reference URL. */
-	reference?: string;
-	/** Promote to a larger card / eligible as the focus-stacking hero. */
-	featured?: boolean;
 };
 
 export type PhotographyItem = {
+	/** Normalized file name, unique. */
+	key: string;
 	title: string;
-	alt: string;
 	collection: PhotographyCollectionId;
-	dialogId: string;
-	index: number;
 	image: ImageMetadata;
-	/** width / height of the source file — drives content-aware masonry sizing. */
-	aspectRatio: number;
+	portrait: boolean;
+	background: string;
+	text: string;
 	meta: PhotographyMeta;
-};
-
-export type PhotographyCollection = {
-	id: PhotographyCollectionId;
-	items: PhotographyItem[];
 };
 
 /**
@@ -87,8 +78,7 @@ const photographyMeta: Record<string, PhotographyMeta> = {
 			fr: "Les Allothrombium sont des acariens de la famille des Trombidiidae. Les adultes, d'un rouge vif, chassent au sol de petits arthropodes et leurs œufs, tandis que les larves vivent en ectoparasites d'insectes. On les observe surtout au printemps, après les pluies.",
 			en: 'Allothrombium are "velvet" mites of the family Trombidiidae. The bright red adults hunt small arthropods and their eggs on the ground, while the larvae live as ectoparasites of insects. They are seen mostly in spring, after the rains.'
 		},
-		inaturalist: 'https://www.inaturalist.org/observations/342122697',
-		featured: true
+		inaturalist: 'https://www.inaturalist.org/observations/342122697'
 	},
 	'Cataglyphis sp. gr. bicolor': {
 		common: { fr: 'Fourmi du désert', en: 'Desert ant' },
@@ -240,7 +230,110 @@ const photographyMeta: Record<string, PhotographyMeta> = {
 			en: 'A nocturnal amphibian of damp forests, most active in rainy weather. Its yellow and black colours advertise the toxins secreted by its skin. The female does not lay eggs: she deposits larvae directly into streams. It is protected in France.'
 		},
 		inaturalist: 'https://www.inaturalist.org/observations/324398800'
+	},
+	// French Guiana, December 2026. Names follow the iNaturalist observations.
+	'Atta sexdens': {
+		authority: '(Linnaeus, 1758)',
+		common: { fr: 'Fourmi coupe-feuille', en: 'Leafcutter ant' },
+		location: { fr: 'Matoury, Guyane', en: 'Matoury, French Guiana' },
+		biology: {
+			fr: "Les ouvrières découpent des feuilles qu'elles ne mangent pas : elles s'en servent de substrat pour cultiver le champignon qui nourrit la colonie. Les nids, souterrains, peuvent abriter des millions d'individus, avec des ouvrières de tailles très différentes selon leur tâche.",
+			en: 'Workers cut leaves they do not eat: they use them as a substrate to grow the fungus that feeds the colony. The underground nests can hold millions of individuals, with workers of very different sizes depending on their task.'
+		},
+		inaturalist: 'https://www.inaturalist.org/observations/420195995'
+	},
+	'Dolichoderus bispinosus': {
+		authority: '(Olivier, 1792)',
+		common: { fr: 'Fourmi arboricole', en: 'Tree-dwelling ant' },
+		location: { fr: 'Matoury, Guyane', en: 'Matoury, French Guiana' },
+		biology: {
+			fr: "Fourmi arboricole d'Amérique tropicale. Son nom vient des deux épines qu'elle porte à l'arrière du thorax. Elle récolte le miellat d'insectes suceurs de sève, comme les cochenilles visibles ici sur la tige.",
+			en: 'A tree-dwelling ant of tropical America. Its name comes from the two spines at the back of its thorax. It collects honeydew from sap-sucking insects, like the scale insects visible here on the stem.'
+		},
+		inaturalist: 'https://www.inaturalist.org/observations/420312413'
+	},
+	'Ectatomma brunneum': {
+		authority: 'Smith, 1858',
+		common: { fr: 'Fourmi prédatrice', en: 'Predatory ant' },
+		location: { fr: 'Matoury, Guyane', en: 'Matoury, French Guiana' },
+		biology: {
+			fr: "Grande fourmi d'Amérique tropicale, fréquente dans les milieux ouverts, où elle creuse son nid dans le sol. Les ouvrières chassent seules de petits arthropodes et possèdent un aiguillon fonctionnel.",
+			en: 'A large ant of tropical America, common in open habitats, where it digs its nest in the ground. Workers hunt small arthropods alone and have a functional sting.'
+		},
+		inaturalist: 'https://www.inaturalist.org/observations/420342698'
+	},
+	'Ectatomma tuberculatum': {
+		authority: '(Olivier, 1792)',
+		common: { fr: 'Fourmi prédatrice', en: 'Predatory ant' },
+		location: { fr: 'Matoury, Guyane', en: 'Matoury, French Guiana' },
+		biology: {
+			fr: "Elle niche au pied des arbres et prolonge souvent l'entrée de son nid par un tube dressé contre le tronc. Elle cherche sa nourriture dans la végétation : petites proies, nectar et miellat.",
+			en: 'It nests at the foot of trees and often extends its nest entrance with a tube built up against the trunk. It forages in the vegetation for small prey, nectar and honeydew.'
+		},
+		inaturalist: 'https://www.inaturalist.org/observations/420888856'
+	},
+	'Isognathus caricae': {
+		authority: '(Linnaeus, 1758)',
+		common: { fr: 'Sphinx (chenille)', en: 'Hawk moth (caterpillar)' },
+		location: { fr: 'Matoury, Guyane', en: 'Matoury, French Guiana' },
+		biology: {
+			fr: "Chenille d'un papillon de la famille des Sphingidae, présent en Amérique tropicale. Les chenilles du genre Isognathus se nourrissent de plantes à latex de la famille des Apocynacées, et leurs couleurs vives tranchent sur le feuillage.",
+			en: 'The caterpillar of a moth of the family Sphingidae, found in tropical America. Isognathus caterpillars feed on latex-bearing plants of the family Apocynaceae, and their bright colours stand out against the foliage.'
+		},
+		inaturalist: 'https://www.inaturalist.org/observations/420517948'
+	},
+	'Lepidoptera (Kourou)': {
+		title: 'Lepidoptera',
+		authority: 'Linnaeus, 1758',
+		common: { fr: 'Papillon de nuit', en: 'Moth' },
+		location: { fr: 'Kourou, Guyane', en: 'Kourou, French Guiana' },
+		biology: {
+			fr: "L'espèce reste à déterminer : pour l'instant, l'observation s'arrête à l'ordre des lépidoptères. Si tu la reconnais, l'identification est ouverte sur iNaturalist.",
+			en: 'The species is still to be determined: for now, the observation stops at the order Lepidoptera. If you recognise it, the identification is open on iNaturalist.'
+		},
+		inaturalist: 'https://www.inaturalist.org/observations/420873028'
+	},
+	'Myrmicocrypta sp.': {
+		authority: 'Smith, 1860',
+		common: { fr: 'Fourmi champignonniste', en: 'Fungus-growing ant' },
+		location: { fr: 'Remire-Montjoly, Guyane', en: 'Remire-Montjoly, French Guiana' },
+		biology: {
+			fr: "Environ 4 mm, dans une petite colonie dont seules quelques ouvrières étaient visibles. Comme les coupe-feuilles, les Myrmicocrypta cultivent un champignon, mais sur des débris qu'elles ramassent plutôt que sur des feuilles fraîches.",
+			en: 'About 4 mm long, in a small colony with only a few workers visible. Like leafcutters, Myrmicocrypta grow a fungus, but on debris they gather rather than on fresh leaves.'
+		},
+		inaturalist: 'https://www.inaturalist.org/observations/419919491'
 	}
+};
+
+const INK = '#16120E';
+const PAPER = '#FFFFFF';
+
+/** Display order, and the colours the page takes from each photo: [background, text]. */
+const photographyPalette: Record<string, [string, string]> = {
+	'Cataglyphis sp. gr. bicolor': ['#E9A46A', INK],
+	'Lepidoptera (Kourou)': ['#F5B92E', INK],
+	'Isognathus caricae': ['#F0614A', INK],
+	'Ectatomma brunneum': ['#8CC152', INK],
+	'Atta sexdens': ['#D9A13B', INK],
+	'Dolichoderus bispinosus': ['#93B060', INK],
+	'Formica lugubris': ['#2F4A4C', PAPER],
+	'Malacosoma neustria': ['#F08A24', INK],
+	'Platyrhinus resinosus': ['#C9A24B', INK],
+	'Camponotus lateralis': ['#C9BBA6', INK],
+	'Myrmicocrypta sp.': ['#D08A45', INK],
+	'Ectatomma tuberculatum': ['#E07B3C', INK],
+	'Cristarmadillidium muricatum': ['#F4C987', INK],
+	'Allothrombium sp.': ['#F0614A', INK],
+	'Pristomyrmex punctatus': ['#D9CFD0', INK],
+	'Lasius platythorax': ['#D59AD8', INK],
+	'Platycnemis pennipes': ['#CDBBD6', INK],
+	'Porcellio scaber': ['#A9B2C6', INK],
+	'Lepidoptera': ['#4A3426', PAPER],
+	'Myrmica sp.': ['#D9762B', INK],
+	'Salamandra salamandra': ['#FFC53D', INK],
+	'Garrulus glandarius': ['#6FA8E8', INK],
+	'Podarcis muralis': ['#C98F6B', INK],
+	'Pelophylax ridibundus': ['#3B3A1E', PAPER]
 };
 
 const photographyImages = import.meta.glob('../assets/photography/**/*.{jpg,jpeg,png,webp,avif}', {
@@ -253,86 +346,34 @@ function normalizeTaxonName(fileName: string) {
 	return withoutExtension.replace(/\s+/g, ' ').replace(/\.+$/, '.').trim();
 }
 
-function slugify(value: string) {
-	return value
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, '-')
-		.replace(/^-+|-+$/g, '');
+function getCollectionId(path: string): PhotographyCollectionId {
+	return path.includes('/other/') ? 'other' : 'macrophotography';
 }
 
-function getCollectionId(path: string): PhotographyCollectionId | null {
-	if (path.includes('/macrophotography/')) {
-		return 'macrophotography';
-	}
+const order = Object.keys(photographyPalette);
+const rank = (key: string) => (order.includes(key) ? order.indexOf(key) : order.length);
 
-	if (path.includes('/other/')) {
-		return 'other';
-	}
-
-	return null;
-}
-
-const items = Object.entries(photographyImages)
+export const photographyItems: PhotographyItem[] = Object.entries(photographyImages)
 	.map(([path, image]) => {
-		const collection = getCollectionId(path);
-
-		if (!collection) {
-			return null;
-		}
-
-		const fileName = path.split('/').pop() ?? path;
-		const title = normalizeTaxonName(fileName);
-		const aspectRatio = image.width && image.height ? image.width / image.height : 1;
+		const key = normalizeTaxonName(path.split('/').pop() ?? path);
+		const meta = photographyMeta[key] ?? {};
+		const [background, text] = photographyPalette[key] ?? ['#E3C1A2', INK];
 
 		return {
-			title,
-			alt: `Photographie de ${title}`,
-			collection,
-			dialogId: `${collection}-${slugify(title)}`,
-			index: 0,
+			key,
+			title: meta.title ?? key,
+			collection: getCollectionId(path),
 			image,
-			aspectRatio,
-			meta: photographyMeta[title] ?? {}
-		} satisfies PhotographyItem;
+			portrait: image.height > image.width,
+			background,
+			text,
+			meta
+		};
 	})
-	.filter((item): item is PhotographyItem => item !== null)
-	.sort((left, right) => left.title.localeCompare(right.title, 'fr'));
+	.sort((left, right) => rank(left.key) - rank(right.key) || left.key.localeCompare(right.key, 'fr'));
 
-export const photographyCollections: PhotographyCollection[] = (
-	['macrophotography', 'other'] as const
-).map((collectionId) => {
-	const collectionItems = items
-		.filter((item) => item.collection === collectionId)
-		.map((item, index) => ({
-			...item,
-			index
-		}));
-
-	return {
-		id: collectionId,
-		items: collectionItems
-	};
-});
-
-export const photographyOverview = {
-	total: items.length,
-	macrophotography:
-		photographyCollections.find((collection) => collection.id === 'macrophotography')?.items.length ??
-		0,
-	other: photographyCollections.find((collection) => collection.id === 'other')?.items.length ?? 0
-};
-
-/**
- * The focus-stacking hero subject. Prefers an image flagged `featured` in
- * metadata; otherwise falls back to the Allothrombium sp. macro (its warm
- * amber tones anchor the highlight accent), then to the first macro image.
- */
-const macroItems =
-	photographyCollections.find((collection) => collection.id === 'macrophotography')?.items ?? [];
-
-export const heroItem: PhotographyItem | undefined =
-	macroItems.find((item) => item.meta.featured) ??
-	macroItems.find((item) => item.title.startsWith('Allothrombium')) ??
-	macroItems[0];
+export function getPhoto(key: string): PhotographyItem {
+	const item = photographyItems.find((candidate) => candidate.key === key);
+	if (!item) throw new Error(`Unknown photo: ${key}`);
+	return item;
+}

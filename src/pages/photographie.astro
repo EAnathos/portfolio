@@ -1,12 +1,11 @@
 ---
-import Layout from '../layouts/Layout.astro';
 import PhotographyContent from '../components/photography/PhotographyContent.astro';
+import Layout from '../layouts/Layout.astro';
 import { getTranslations } from '../i18n/translations';
 
 const t = getTranslations('fr');
-const tp = t.photography_page;
 ---
 
-<Layout title={tp.title} description={tp.description} lang="fr">
-	<PhotographyContent {t} currentPath="/photographie" homeHref="/" />
+<Layout title={t.photography_page.title} description={t.photography_page.description} lang="fr">
+	<PhotographyContent {t} />
 </Layout>

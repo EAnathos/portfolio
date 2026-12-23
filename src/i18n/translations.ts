@@ -1,289 +1,309 @@
 export type Lang = 'fr' | 'en';
 
-export const translations = {
-	fr: {
-		lang: 'fr' as const,
-		nav: {
-			about: 'À propos',
-			skills: 'Compétences',
-			projects: 'Projets',
-			photography: 'Photographie',
-			contact: 'Contact',
-			home: 'Accueil',
-			macro: 'Macrophotographie',
-			other: 'Autres',
-		},
-		hero: {
-			greeting: 'Hello, je suis',
-			subtitle:
-				"Étudiant en Master Développement Full Stack, je conçois des expériences web solides. À côté de mes études, je fais aussi de la macrophotographie.",
-			cta_projects: 'Voir mes projets',
-			cta_cv: 'Télécharger mon CV',
-			cv_unavailable: 'Je ne suis pas en recherche pour le moment.',
-		},
-		about: {
-			label: 'À propos',
-			title: 'Une approche simple, mais exigeante.',
-			p1: "Je construis des produits web efficaces, pensés pour durer. J'aime travailler en équipe avec tous les profils afin de transformer une idée en interface lisible, rapide et accessible.",
-			p2: "Côté photo, ma passion pour les fourmis m'a conduit à passer l'oeil dans l'objectif pour capturer des moments authentiques de ce qu'on oublie parfois de regarder.",
-		},
-		skills: {
-			label: 'Compétences',
-			title: 'Stack technique.',
-			evolving: 'En constante évolution.',
-			groups: {
-				languages: 'Langages',
-				web: 'Web & Frameworks',
-				databases: 'Bases de données',
-				testing: 'Testing & CI/CD',
-				tools: 'Outils',
-			},
-		},
-		projects: {
-			label: 'Projets',
-			title: 'Quelques réalisations.',
-			filter_label: 'Filtrer par techno',
-			filter_all: 'Tout',
-			results: 'projets correspondants',
-			featured: 'À la une',
-			mocks: {
-				capture: "Capture d'écran de",
-				compare_sr: 'Comparaison réelle de deux rendus de anathos.me, sous Firefox 152 et Firefox 128, avec la différence détectée encadrée',
-				scholar_sr: 'Illustration : notification Discord d’une nouvelle publication',
-				scholar_channel: 'veille-biblio',
-				scholar_title: 'Nouvelle publication détectée',
-				scholar_source: 'Source',
-				scholar_watch: 'Taxons suivis',
-				scholar_typing: 'Scholar Watcher surveille…',
-			},
-			descriptions: {
-				antAnatomy:
-					"Atlas anatomique interactif de la fourmi : des planches à explorer structure par structure, des modes Trouver, Nommer et Relier pour s'entraîner, et un glossaire sourcé. En français et en anglais.",
-				sunriseCreatures:
-					'Série de mods de créatures natifs écrits en Rust pour Sunrise, la réimplémentation de Minecraft : vautour à chevaucher, papillons, cyclope, fées, éléphant… avec modèles, animations, sons et un bestiaire en jeu.',
-				antid:
-					"Plateforme d'entraînement pour identifier les espèces de fourmis, avec parcours progressifs.",
-				puzzle:
-					'Puzzle collaboratif multijoueur en temps réel : on rejoint une partie avec un code, sans compte, et on assemble les pièces ensemble.',
-				seleniumScreenshot:
-					"Outil de régression visuelle : compare le rendu d'un site entre deux versions de Firefox via des scénarios de navigation Selenium.",
-				scholarWatcher:
-					'Bot Discord de veille bibliographique automatisée : surveille Google Scholar et AntCat pour notifier les nouvelles publications.',
-			},
-		},
-		photo: {
-			label: 'Macrophotographie',
-			title: 'Un regard sur les détails.',
-			subtitle: 'Quand je ne code pas, je photographie des arthropodes dans leur environnement naturel.',
-			loupe_hint: 'Passe la souris sur le viseur pour sortir la loupe.',
-			cta_portfolio: 'Voir le portfolio photo',
-			gear_body: 'Boîtier',
-			gear_lens: 'Objectif',
-			gear_flash: 'Flash',
-			hud_mode: 'MACRO 1:1',
-			hud_af: 'AF verrouillé',
-			hud_gallery: 'Galerie',
-			slide_go: 'Afficher la photo',
-			viewfinder_sr: 'Diaporama de macrophotographies',
-		},
-		contact: {
-			label: 'Contact',
-			title: 'Parlons de ton projet.',
-			subtitle: 'Pour un projet web, une collaboration ou une question, je réponds rapidement.',
-			email_label: 'Email',
-			subject_label: 'Sujet',
-			subject_placeholder: 'Collaboration',
-			message_label: 'Message',
-			message_placeholder: 'Ton message',
-			submit: 'Envoyer',
-			sending: 'Envoi en cours…',
-			success: 'Message envoyé. Je reviens vers toi rapidement.',
-			error: "Impossible d'envoyer le message pour le moment.",
-		},
-		footer: {
-			rights: '© 2026 EAnathos. Tous droits réservés.',
-		},
-		photography_page: {
-			title: 'EAnathos | Photographie',
-			description:
-				'Portfolio photographique de EAnathos, organisé entre macrophotographie et autres prises de vue.',
-			label: 'Portfolio photographique',
-			heading: 'Le détail du vivant, en macrophotographie et au-delà.',
-			intro:
-				'Cette page rassemble mes images par univers. Les noms affichés reprennent le taxon de chaque sujet, dans une présentation simple et cohérente.',
-			hero_tagline: 'Le détail du vivant, à 1:1',
-			hero_sub:
-				'Observation rapprochée des arthropodes et autres petits organismes, la précision de la macro, la passion du terrain.',
-			hero_cue: 'Défiler pour faire la mise au point',
-			hero_depth_label: 'Profondeur de champ',
-			stat_images: 'Images',
-			stat_macro: 'Macrophotographies',
-			stat_species: 'Espèces',
-			macro_title: 'Macrophotographie',
-			macro_desc:
-				'Une sélection de prises de vue rapprochées autour des arthropodes et autres petits organismes croisés sur le terrain.',
-			other_title: 'Autres prises de vue',
-			other_desc:
-				'Des images plus généralistes, qui prolongent la même recherche de lumière et de détail.',
-			specimen_label: 'Fiche du sujet',
-			field_authority: 'Autorité taxonomique',
-			field_common: 'Nom vernaculaire',
-			field_location: "Lieu d'observation",
-			field_biology: 'Biologie',
-			field_links: 'Références',
-			no_meta: 'Fiche détaillée à venir pour ce sujet.',
-			lightbox_prev: 'Image précédente',
-			lightbox_next: 'Image suivante',
-			view_details: 'Voir la fiche',
-			contact_heading: 'Intéressé(e) par une image ?',
-			contact_text:
-				"Tirages, licence d'image, collaboration ou publication scientifique — écrivez-moi directement.",
-			contact_cta: 'Me contacter',
-		},
+const fr = {
+	lang: 'fr' as Lang,
+	home: {
+		title: 'EAnathos | Portfolio',
+		description: "Portfolio d'EAnathos, développeur full stack et passionné de macrophotographie."
 	},
-	en: {
-		lang: 'en' as const,
-		nav: {
-			about: 'About',
-			skills: 'Skills',
-			projects: 'Projects',
-			photography: 'Photography',
-			contact: 'Contact',
-			home: 'Home',
-			macro: 'Macrophotography',
-			other: 'Others',
-		},
-		hero: {
-			greeting: "Hi, I'm",
-			subtitle:
-				"Master's student in Full Stack Development, I craft solid web experiences. Alongside my studies, I also do macrophotography.",
-			cta_projects: 'View my projects',
-			cta_cv: 'Download my CV',
-			cv_unavailable: 'I am not looking for a job at the moment.',
-		},
-		about: {
-			label: 'About',
-			title: 'A simple, yet demanding approach.',
-			p1: 'I build efficient web products built to last. I enjoy working with cross-functional teams to turn ideas into readable, fast, and accessible interfaces.',
-			p2: "On the photography side, my passion for ants led me to look through the lens and capture authentic moments of what we sometimes forget to notice.",
-		},
-		skills: {
-			label: 'Skills',
-			title: 'Tech stack.',
-			evolving: 'Always evolving.',
-			groups: {
-				languages: 'Languages',
-				web: 'Web & Frameworks',
-				databases: 'Databases',
-				testing: 'Testing & CI/CD',
-				tools: 'Tools',
-			},
-		},
-		projects: {
-			label: 'Projects',
-			title: 'Some of my work.',
-			filter_label: 'Filter by tech',
-			filter_all: 'All',
-			results: 'matching projects',
-			featured: 'Featured',
-			mocks: {
-				capture: 'Screenshot of',
-				compare_sr: 'A real comparison of two renders of anathos.me, in Firefox 152 and Firefox 128, with the detected difference outlined',
-				scholar_sr: 'Illustration: Discord notification about a new publication',
-				scholar_channel: 'literature-watch',
-				scholar_title: 'New publication detected',
-				scholar_source: 'Source',
-				scholar_watch: 'Watched taxa',
-				scholar_typing: 'Scholar Watcher is watching…',
-			},
-			descriptions: {
-				antAnatomy:
-					'Interactive atlas of ant anatomy: plates to explore structure by structure, Find, Name and Match modes to practise, and a sourced glossary. In French and English.',
-				sunriseCreatures:
-					'A series of native creature mods written in Rust for Sunrise, the Minecraft reimplementation: a rideable vulture, butterflies, a cyclops, fairies, an elephant… with their own models, animations, sounds and an in-game bestiary.',
-				antid: 'Training platform to identify ant species, with progressive learning paths.',
-				puzzle:
-					'A real-time collaborative multiplayer puzzle: join a game with a code, no account needed, and assemble the pieces together.',
-				seleniumScreenshot:
-					"Visual regression tool: compares a website's rendering between two Firefox versions through Selenium navigation scenarios.",
-				scholarWatcher:
-					'Automated bibliographic monitoring Discord bot: watches Google Scholar & AntCat for new publications and sends notifications.',
-			},
-		},
-		photo: {
-			label: 'Macrophotography',
-			title: 'A focus on details.',
-			subtitle: "When I'm not coding, I photograph arthropods in their natural environment.",
-			loupe_hint: 'Hover the viewfinder to bring out the loupe.',
-			cta_portfolio: 'View photo portfolio',
-			gear_body: 'Body',
-			gear_lens: 'Lens',
-			gear_flash: 'Flash',
-			hud_mode: 'MACRO 1:1',
-			hud_af: 'AF locked',
-			hud_gallery: 'Gallery',
-			slide_go: 'Show photo',
-			viewfinder_sr: 'Macrophotography slideshow',
-		},
-		contact: {
-			label: 'Contact',
-			title: "Let's talk about your project.",
-			subtitle: 'For a web project, a collaboration, or a question, I reply quickly.',
-			email_label: 'Email',
-			subject_label: 'Subject',
-			subject_placeholder: 'Collaboration',
-			message_label: 'Message',
-			message_placeholder: 'Your message',
-			submit: 'Send',
-			sending: 'Sending…',
-			success: 'Message sent. I will get back to you shortly.',
-			error: 'Unable to send the message right now.',
-		},
-		footer: {
-			rights: '© 2026 EAnathos. All rights reserved.',
-		},
-		photography_page: {
-			title: 'EAnathos | Photography',
-			description:
-				"EAnathos's photography portfolio, organized between macrophotography and other shots.",
-			label: 'Photography portfolio',
-			heading: 'The detail of life, in macro and beyond.',
-			intro:
-				'This page gathers my images by universe. The names shown use the taxon of each subject, in a simple presentation consistent with the rest of the site.',
-			hero_tagline: 'The detail of life, at 1:1',
-			hero_sub:
-				'Close observation of arthropods and small organisms — the precision of the microscope, the light of the field.',
-			hero_cue: 'Scroll to bring into focus',
-			hero_depth_label: 'Depth of field',
-			stat_images: 'Images',
-			stat_macro: 'Macrophotographs',
-			stat_species: 'Species',
-			macro_title: 'Macrophotography',
-			macro_desc:
-				'A selection of close-up shots of the insects and small organisms I meet in the field.',
-			other_title: 'Other shots',
-			other_desc:
-				'More general images that continue the same search for light and detail.',
-			specimen_label: 'Specimen card',
-			field_authority: 'Taxonomic authority',
-			field_common: 'Common name',
-			field_location: 'Observation location',
-			field_biology: 'Biology',
-			field_links: 'References',
-			no_meta: 'A detailed card for this subject is coming soon.',
-			lightbox_prev: 'Previous image',
-			lightbox_next: 'Next image',
-			view_details: 'View details',
-			contact_heading: 'Interested in an image?',
-			contact_text:
-				'Prints, image licensing, collaboration, or scientific publication — write to me directly.',
-			contact_cta: 'Contact me',
-		},
+	nav: {
+		label: 'Navigation principale',
+		home: 'Accueil',
+		about: 'Moi',
+		skills: 'Stack',
+		projects: 'Projets',
+		photography: 'Photos',
+		contact: 'Contact',
+		specimen: 'Fiche',
+		collection: 'Collection'
 	},
-} as const;
+	hero: {
+		line1: "L'ordinaire,",
+		line2: 'avec style.',
+		intro:
+			'Je suis EAnathos, étudiant en Master Développement Full Stack. Je conçois des expériences web solides et, à côté, je photographie des fourmis de très près.',
+		cta: 'Voir mes projets',
+		hired: 'Pas de CV à télécharger : je ne suis pas en recherche pour le moment.',
+		looking: 'Je suis en recherche de job :',
+		looking_link: 'écris-moi',
+		image_alt: 'Fourmi du désert Cataglyphis vue de face, sur le sable'
+	},
+	about: {
+		title: "J'aime faire les choses bien.",
+		lead: "Et les choses banales, j'aime leur donner du style. Un menu, un bouton, un formulaire : tout le monde en fait, raison de plus pour les soigner.",
+		p1: "Je construis des produits web efficaces, pensés pour durer. J'aime travailler en équipe avec tous les profils afin de transformer une idée en interface lisible, rapide et accessible.",
+		p2: "Côté photo, ma passion pour les fourmis m'a conduit à passer l'œil dans l'objectif, pour capturer des moments authentiques de ce qu'on oublie parfois de regarder.",
+		portrait_alt: "Portrait d'EAnathos",
+		card: [
+			['Nom vernaculaire', 'EAnathos'],
+			['Milieu', 'Master Développement Full Stack'],
+			['Comportement', 'Social, travaille en équipe avec tous les profils'],
+			['Signe distinctif', "S'arrête pour regarder les fourmis"]
+		],
+		stamp: { hired: 'Embauché !', looking: 'En recherche de job' }
+	},
+	skills: {
+		title: 'Ma stack, en livrée.',
+		intro:
+			"Les cinq rayures viennent de <em>Malacosoma neustria</em>, la livrée des arbres, une chenille que j'ai photographiée à Piré-sur-Seiche.",
+		image_alt: 'Chenille à rayures bleues, orange et noires sur un fil métallique',
+		groups: {
+			languages: 'Langages',
+			web: 'Web et frameworks',
+			databases: 'Bases de données',
+			testing: 'Tests et CI/CD',
+			tools: 'Outils'
+		}
+	},
+	projects: {
+		title: 'Mes projets',
+		intro: 'Cinq, chacun présenté à sa façon. Deux se manipulent ici même.',
+		code: 'Code sur GitHub',
+		antAnatomy: {
+			text: "Un atlas anatomique interactif de la fourmi : des planches à explorer structure par structure, des modes Trouver, Nommer et Relier pour s'entraîner, et un glossaire sourcé. En français et en anglais.",
+			link: "Explorer l'atlas",
+			image_alt: "Capture de l'atlas : planche d'une ouvrière Neoponera verenae"
+		},
+		puzzle: {
+			text: 'Un puzzle collaboratif en temps réel : on rejoint une partie avec un code, sans compte, et on assemble les pièces ensemble.',
+			link: 'Jouer à plusieurs',
+			assemble: 'Poser les dernières pièces',
+			undo: 'Tout défaire'
+		},
+		sunriseCreatures: {
+			text: 'Une série de mods de créatures natifs écrits en Rust pour Sunrise, la réimplémentation de Minecraft : vautour à chevaucher, papillons, cyclope, fées, éléphant… avec modèles, animations, sons et un bestiaire en jeu.',
+			image_alt: 'Quatre captures en jeu des créatures de Sunrise Creatures'
+		},
+		seleniumScreenshot: {
+			text: "Un outil de régression visuelle : il compare le rendu d'un site entre deux versions de Firefox, via des scénarios de navigation Selenium. Ici, une différence sur 0,016 % de l'image. Fais glisser pour la trouver.",
+			link: 'Installer depuis PyPI',
+			before_alt: "Rendu d'une page sous Firefox 152",
+			after_alt: 'Même page sous Firefox 128, différence encadrée',
+			slider: 'Position de la comparaison'
+		},
+		scholarWatcher: {
+			text: 'Un bot Discord de veille bibliographique : il surveille Google Scholar et AntCat à ma place, et prévient quand une nouvelle publication sort.',
+			channel: 'dans #veille-biblio',
+			notification: 'Nouvelle publication détectée',
+			source: 'Source',
+			taxon: 'Taxon suivi',
+			example: 'Exemple de notification'
+		}
+	},
+	photo: {
+		title: 'Des bêtes ordinaires, vues de près.',
+		text: 'Quand je ne code pas, je photographie des arthropodes dans leur environnement naturel.',
+		cta: 'Voir toutes les photos',
+		body: 'Boîtier',
+		lens: 'Objectif',
+		flash: 'Flash',
+		diffuser: 'diffuseur'
+	},
+	contact: {
+		title: 'Écris-moi.',
+		subject_before: "Bonjour EAnathos, je t'écris à propos de",
+		subject_label: 'Sujet',
+		subject_placeholder: 'une collaboration',
+		message_before: 'En deux mots :',
+		message_label: 'Message',
+		message_placeholder: 'ton message',
+		email_before: 'Tu peux me répondre à',
+		email_label: 'Email',
+		email_placeholder: 'toi@exemple.fr',
+		submit: 'Envoyer',
+		idle: 'Je réponds rapidement.',
+		sending: 'Envoi en cours…',
+		success: 'Message envoyé. Je reviens vers toi rapidement.',
+		error: "Impossible d'envoyer le message pour le moment. Tu peux m'écrire à eanathos@gmail.com."
+	},
+	footer: {
+		bye: 'À bientôt.',
+		home: "Retour à l'accueil",
+		top: 'Remonter'
+	},
+	photography_page: {
+		title: 'EAnathos | Photographie',
+		description:
+			"Portfolio photographique d'EAnathos : macrophotographies de fourmis, d'autres arthropodes et de quelques vertébrés.",
+		heading: "Ce qu'on oublie de regarder.",
+		intro:
+			"Observation rapprochée des arthropodes et d'autres petits organismes. Choisis une bête : la page prend ses couleurs.",
+		specimen: 'Fiche du sujet',
+		photo_of: 'Photo de',
+		no_meta: 'Fiche détaillée à venir pour ce sujet.',
+		inaturalist: 'Observation sur iNaturalist',
+		prev: 'Avant',
+		next: 'Après',
+		of: 'sur',
+		collection: 'Toute la collection',
+		filter_label: 'Filtrer les photos',
+		filter_all: 'Tout',
+		filter_macro: 'Macrophotographie',
+		filter_other: 'Autres',
+		contact_title: 'Une image te plaît ?',
+		contact_text:
+			"Tirages, licence d'image, collaboration ou publication scientifique : écris-moi directement.",
+		contact_cta: 'Me contacter'
+	}
+};
 
-export type Translations = (typeof translations)['fr'];
+export type Translations = typeof fr;
+
+const en: Translations = {
+	lang: 'en',
+	home: {
+		title: 'EAnathos | Portfolio',
+		description: 'Portfolio of EAnathos, full stack developer and macrophotography enthusiast.'
+	},
+	nav: {
+		label: 'Main navigation',
+		home: 'Home',
+		about: 'Me',
+		skills: 'Stack',
+		projects: 'Projects',
+		photography: 'Photos',
+		contact: 'Contact',
+		specimen: 'Specimen',
+		collection: 'Collection'
+	},
+	hero: {
+		line1: 'The ordinary,',
+		line2: 'with style.',
+		intro:
+			"I'm EAnathos, a Master's student in Full Stack Development. I craft solid web experiences and, on the side, I photograph ants from very close up.",
+		cta: 'See my projects',
+		hired: "No CV to download: I'm not looking for a job at the moment.",
+		looking: "I'm looking for a job:",
+		looking_link: 'write to me',
+		image_alt: 'Cataglyphis desert ant facing the camera on sand'
+	},
+	about: {
+		title: 'I like doing things well.',
+		lead: 'And I like giving everyday things some style. A menu, a button, a form: everybody makes them, all the more reason to take care of them.',
+		p1: 'I build efficient web products made to last. I enjoy working with people from every background to turn an idea into a readable, fast and accessible interface.',
+		p2: 'On the photography side, my passion for ants led me to look through the lens and capture authentic moments of what we sometimes forget to notice.',
+		portrait_alt: 'Portrait of EAnathos',
+		card: [
+			['Common name', 'EAnathos'],
+			['Habitat', "Master's in Full Stack Development"],
+			['Behaviour', 'Social, works in teams with all kinds of people'],
+			['Field mark', 'Stops to look at ants']
+		],
+		stamp: { hired: 'Hired!', looking: 'Open to work' }
+	},
+	skills: {
+		title: 'My stack, in stripes.',
+		intro:
+			'The five stripes come from <em>Malacosoma neustria</em>, the lackey moth, a caterpillar I photographed in Piré-sur-Seiche, France.',
+		image_alt: 'Caterpillar with blue, orange and black stripes on a metal wire',
+		groups: {
+			languages: 'Languages',
+			web: 'Web and frameworks',
+			databases: 'Databases',
+			testing: 'Testing and CI/CD',
+			tools: 'Tools'
+		}
+	},
+	projects: {
+		title: 'My projects',
+		intro: 'Five of them, each shown in its own way. Two can be played with right here.',
+		code: 'Code on GitHub',
+		antAnatomy: {
+			text: 'An interactive atlas of ant anatomy: plates to explore structure by structure, Find, Name and Match modes to practise, and a sourced glossary. In French and English.',
+			link: 'Explore the atlas',
+			image_alt: 'Screenshot of the atlas: plate of a Neoponera verenae worker'
+		},
+		puzzle: {
+			text: 'A real-time collaborative puzzle: join a game with a code, no account needed, and put the pieces together as a group.',
+			link: 'Play together',
+			assemble: 'Place the last pieces',
+			undo: 'Take it apart'
+		},
+		sunriseCreatures: {
+			text: 'A series of native creature mods written in Rust for Sunrise, the Minecraft reimplementation: a rideable vulture, butterflies, a cyclops, fairies, an elephant… with models, animations, sounds and an in-game bestiary.',
+			image_alt: 'Four in-game captures of the creatures from Sunrise Creatures'
+		},
+		seleniumScreenshot: {
+			text: "A visual regression tool: it compares a website's rendering between two Firefox versions, through Selenium navigation scenarios. Here, a difference on 0.016% of the image. Drag to find it.",
+			link: 'Install from PyPI',
+			before_alt: 'A page rendered in Firefox 152',
+			after_alt: 'The same page in Firefox 128, with the difference outlined',
+			slider: 'Comparison position'
+		},
+		scholarWatcher: {
+			text: 'A Discord bot for literature monitoring: it watches Google Scholar and AntCat for me, and lets me know when a new publication comes out.',
+			channel: 'in #literature-watch',
+			notification: 'New publication detected',
+			source: 'Source',
+			taxon: 'Watched taxon',
+			example: 'Sample notification'
+		}
+	},
+	photo: {
+		title: 'Ordinary creatures, up close.',
+		text: "When I'm not coding, I photograph arthropods in their natural environment.",
+		cta: 'See all the photos',
+		body: 'Body',
+		lens: 'Lens',
+		flash: 'Flash',
+		diffuser: 'diffuser'
+	},
+	contact: {
+		title: 'Write to me.',
+		subject_before: "Hi EAnathos, I'm writing about",
+		subject_label: 'Subject',
+		subject_placeholder: 'a collaboration',
+		message_before: 'In a few words:',
+		message_label: 'Message',
+		message_placeholder: 'your message',
+		email_before: 'You can reply to me at',
+		email_label: 'Email',
+		email_placeholder: 'you@example.com',
+		submit: 'Send',
+		idle: 'I reply quickly.',
+		sending: 'Sending…',
+		success: 'Message sent. I will get back to you shortly.',
+		error: 'The message could not be sent right now. You can write to me at eanathos@gmail.com.'
+	},
+	footer: {
+		bye: 'See you soon.',
+		home: 'Back to home',
+		top: 'Back to top'
+	},
+	photography_page: {
+		title: 'EAnathos | Photography',
+		description:
+			"EAnathos's photography portfolio: macro shots of ants, other arthropods and a few vertebrates.",
+		heading: 'What we forget to look at.',
+		intro:
+			'Close observation of arthropods and other small organisms. Pick a creature: the page takes on its colours.',
+		specimen: 'Specimen card',
+		photo_of: 'Photo of',
+		no_meta: 'A detailed card for this subject is coming soon.',
+		inaturalist: 'Observation on iNaturalist',
+		prev: 'Previous',
+		next: 'Next',
+		of: 'of',
+		collection: 'The whole collection',
+		filter_label: 'Filter the photos',
+		filter_all: 'All',
+		filter_macro: 'Macrophotography',
+		filter_other: 'Others',
+		contact_title: 'Like one of them?',
+		contact_text:
+			'Prints, image licensing, collaboration or scientific publication: write to me directly.',
+		contact_cta: 'Contact me'
+	}
+};
+
+const translations: Record<Lang, Translations> = { fr, en };
 
 export function getTranslations(lang: Lang): Translations {
-	return translations[lang] as Translations;
+	return translations[lang];
+}
+
+/** Localized path: French at the root, English under /en. */
+export function localePath(lang: Lang, path: '/' | '/photographie'): string {
+	if (lang === 'fr') return path;
+	return path === '/' ? '/en' : `/en${path}`;
 }

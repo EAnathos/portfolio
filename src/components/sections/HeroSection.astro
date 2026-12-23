@@ -1,55 +1,124 @@
 ---
 import { Image } from 'astro:assets';
-import heroImage from '../../assets/me.png';
+import { getPhoto } from '../../data/photography';
+import { jobStatus } from '../../data/portfolioData';
 import type { Translations } from '../../i18n/translations';
 
-const { t } = Astro.props as { t: Translations };
+interface Props {
+	t: Translations;
+}
+
+const { t } = Astro.props;
+const ant = getPhoto('Cataglyphis sp. gr. bicolor');
 ---
 
-<section class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-10 md:grid-cols-[1.15fr_0.85fr]">
-	<div class="space-y-8">
-		<div class="fade-up">
-			<h1 class="mt-4 text-4xl font-semibold leading-tight md:text-5xl">
-				{t.hero.greeting} <span class="text-[color:var(--accent-0)]">EAnathos</span>.
-			</h1>
-			<p class="mt-4 max-w-xl text-lg text-[color:var(--ink-1)]">
-				{t.hero.subtitle}
-			</p>
-		</div>
-		<div class="fade-up fade-up-1 flex flex-wrap gap-4">
-			<a
-				href="#projets"
-				class="rounded-full bg-[color:var(--accent-0)] px-6 py-3 text-sm font-semibold text-[#040b1e] transition hover:brightness-110"
-			>
-				{t.hero.cta_projects}
-			</a>
-			<div class="group relative">
-				<span
-					class="cursor-not-allowed rounded-full border border-[rgba(44,166,255,0.15)] px-6 py-3 text-sm font-semibold text-[color:var(--ink-2)] opacity-40 select-none inline-block"
-					aria-disabled="true"
-				>
-					{t.hero.cta_cv}
-				</span>
-				<div class="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap rounded-xl border border-[rgba(44,166,255,0.25)] bg-[rgba(6,15,36,0.95)] px-4 py-2.5 text-xs font-medium text-[color:var(--ink-1)] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100">
-					{t.hero.cv_unavailable}
-					<span class="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-[rgba(44,166,255,0.25)]"></span>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="fade-up fade-up-1 relative">
-		<div class="float-slow absolute -left-6 -top-6 h-20 w-20 rounded-3xl border border-[rgba(44,166,255,0.45)] bg-[rgba(44,166,255,0.12)]"></div>
-		<div class="rounded-[36px] border border-[rgba(44,166,255,0.2)] bg-[rgba(4,10,26,0.8)] p-6 shadow-[0_40px_120px_rgba(3,8,23,0.65)]">
-			<div class="overflow-hidden rounded-[28px] border border-[rgba(44,166,255,0.18)]">
-				<Image
-					src={heroImage}
-					alt="Photo de EAnathos"
-					width={640}
-					height={480}
-					loading="eager"
-					class="h-[320px] w-full object-cover"
-				/>
-			</div>
-		</div>
+<section class="hero">
+	<h1 class="display">
+		<span class="enter-rise">{t.hero.line1}</span>
+		<span class="enter-rise">{t.hero.line2}</span>
+	</h1>
+	<Image
+		class="ant"
+		src={ant.image}
+		alt={t.hero.image_alt}
+		widths={[800, 1400, 2200]}
+		sizes="(max-width: 899px) 110vw, 70vw"
+		loading="eager"
+		fetchpriority="high"
+	/>
+	<div class="intro enter-up">
+		<p class="lead">{t.hero.intro}</p>
+		<a href="#projets" class="button display stretch">{t.hero.cta}</a>
+		<p class="note">
+			{jobStatus === 'hired' ? (
+				t.hero.hired
+			) : (
+				<>
+					{t.hero.looking} <a href="#contact">{t.hero.looking_link}</a>.
+				</>
+			)}
+		</p>
 	</div>
 </section>
+
+<style>
+	.hero {
+		position: relative;
+		overflow: hidden;
+		min-height: clamp(560px, 54vw, 815px);
+		padding: 12px var(--gutter) 0;
+		background: var(--sand);
+	}
+
+	h1 {
+		position: relative;
+		z-index: 1;
+		font-size: clamp(42px, 10.6vw, 168px);
+		line-height: 0.88;
+		letter-spacing: -0.03em;
+	}
+
+	h1 span {
+		display: block;
+		padding-bottom: 0.02em;
+	}
+
+	h1 span:last-child {
+		padding-bottom: 0.2em;
+		margin-bottom: -0.2em;
+	}
+
+	/* The sand of the photo fades into the background */
+	.ant {
+		position: absolute;
+		right: -4%;
+		bottom: 0;
+		width: 70%;
+		mask:
+			linear-gradient(90deg, transparent, #000 26%),
+			linear-gradient(transparent, #000 24%);
+		mask-composite: intersect;
+	}
+
+	.intro {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		max-width: 470px;
+		padding: 40px 0 56px;
+	}
+
+	.lead {
+		margin-bottom: 26px;
+		font-size: 21px;
+		line-height: 1.45;
+	}
+
+	.note {
+		max-width: 300px;
+		margin-top: 14px;
+		font-size: 16px;
+		line-height: 1.35;
+	}
+
+	@media (max-width: 899px) {
+		.hero {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.ant {
+			position: static;
+			width: calc(100% + 2 * var(--gutter));
+			max-width: none;
+			margin: -12px calc(-1 * var(--gutter)) 0;
+			mask: linear-gradient(transparent, #000 22%, #000 80%, transparent);
+		}
+
+		.intro {
+			padding-top: 12px;
+		}
+	}
+</style>

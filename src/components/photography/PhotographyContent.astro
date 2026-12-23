@@ -1,307 +1,414 @@
 ---
-import '../../styles/photography.css';
-import SiteHeader from '../sections/SiteHeader.astro';
+import { getImage, Image } from 'astro:assets';
+import { localize, photographyItems } from '../../data/photography';
+import { localePath, type Translations } from '../../i18n/translations';
 import SiteFooter from '../sections/SiteFooter.astro';
-import PhotoHero from './PhotoHero.astro';
-import PhotographyCard from '../cards/PhotographyCard.astro';
-import { photographyCollections, heroItem } from '../../data/photography';
-import type { Translations } from '../../i18n/translations';
+import SiteHeader from '../sections/SiteHeader.astro';
 
 interface Props {
 	t: Translations;
-	currentPath: string;
-	homeHref: string;
 }
 
-const { t, currentPath, homeHref } = Astro.props as Props;
+const { t } = Astro.props;
 const tp = t.photography_page;
+const total = photographyItems.length;
 
-const navLinks = [
-	{ href: homeHref, label: t.nav.home },
-	{ href: '#macrophotography', label: t.nav.macro },
-	{ href: '#other', label: t.nav.other },
+const links = [
+	{ href: localePath(t.lang, '/'), label: t.nav.home },
+	{ href: '#fiche', label: t.nav.specimen },
+	{ href: '#collection', label: t.nav.collection },
 	{ href: '#contact', label: t.nav.contact }
 ];
 
-const collectionMeta: Record<string, { title: string; desc: string }> = {
-	macrophotography: { title: tp.macro_title, desc: tp.macro_desc },
-	other: { title: tp.other_title, desc: tp.other_desc }
-};
+/** What the page needs to switch specimen without a reload. */
+const specimens = await Promise.all(
+	photographyItems.map(async (item) => {
+		const common = localize(item.meta.common, t.lang) ?? '';
+		return {
+			title: item.title,
+			common,
+			authority: item.meta.authority ?? '',
+			location: localize(item.meta.location, t.lang) ?? '',
+			biology: localize(item.meta.biology, t.lang) ?? tp.no_meta,
+			inaturalist: item.meta.inaturalist ?? '',
+			src: (await getImage({ src: item.image, width: item.portrait ? 1200 : 1800, quality: 68 })).src,
+			alt: [`${tp.photo_of} ${item.title}`, common].filter(Boolean).join(', '),
+			portrait: item.portrait,
+			background: item.background,
+			text: item.text
+		};
+	})
+);
+const first = specimens[0];
+
+const filters = [
+	{ id: 'all', label: tp.filter_all },
+	{ id: 'macrophotography', label: tp.filter_macro },
+	{ id: 'other', label: tp.filter_other }
+];
 ---
 
-<div class="photo-page relative">
-	<SiteHeader navLinks={navLinks} {t} currentPath={currentPath} />
-
-	{heroItem && <PhotoHero item={heroItem} {t} />}
-
-	<main class="relative z-[1] mx-auto w-full max-w-6xl px-6">
-		<!-- Intro / overview -->
-		<section class="p-reveal border-b border-[color:var(--p-line)] py-16 md:py-20">
-			<p class="p-eyebrow">{tp.label}</p>
-			<p class="p-display mt-4 max-w-3xl text-3xl leading-snug text-[color:var(--p-ink-0)] md:text-4xl">
-				{tp.intro}
-			</p>
-			<div class="mt-8 flex flex-wrap items-center gap-3">
-				<a
-					class="photo-outline"
-					href="https://www.inaturalist.org/people/anathos_"
-					target="_blank"
-					rel="noreferrer"
-				>
-					iNaturalist
-				</a>
-				<a
-					class="photo-outline"
-					href="https://www.instagram.com/anathos_microcosmos/"
-					target="_blank"
-					rel="noreferrer"
-				>
-					Instagram
-				</a>
-			</div>
-		</section>
-
-		<!-- Collections -->
-		{photographyCollections.map((collection) => (
-			<section id={collection.id} class="py-16 md:py-20">
-				<div class="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-					<h2 class="p-display p-underline text-3xl text-[color:var(--p-ink-0)] md:text-4xl">
-						{collectionMeta[collection.id].title}
-					</h2>
-					<p class="max-w-xl text-sm text-[color:var(--p-ink-1)]">
-						{collectionMeta[collection.id].desc}
-					</p>
-				</div>
-				<div class:list={['photo-masonry', collection.items.length <= 4 && 'photo-masonry--compact']}>
-					{collection.items.map((item) => (
-						<PhotographyCard item={item} {t} />
-					))}
-				</div>
-			</section>
-		))}
-
-		<!-- Contact -->
-		<section
-			id="contact"
-			class="p-reveal my-16 rounded-[28px] border border-[color:var(--p-line)] bg-[color:var(--p-surface)] p-8 md:my-20 md:flex md:justify-between md:gap-10 md:p-10"
-		>
-			<div class="max-w-md space-y-3">
-				<p class="p-eyebrow">{t.contact.label}</p>
-				<h2 class="p-display text-3xl text-[color:var(--p-ink-0)]">{tp.contact_heading}</h2>
-				<p class="text-[color:var(--p-ink-1)]">{tp.contact_text}</p>
-				<p class="text-sm text-[color:var(--p-ink-1)]">
-					Instagram :
-					<a
-						href="https://www.instagram.com/anathos_microcosmos/"
-						target="_blank"
-						rel="noopener"
-						class="underline hover:text-[color:var(--p-highlight)]"
-					>
-						@anathos_microcosmos
-					</a>
+<div id="page-top" class="top" style={`background-color:${first.background};color:${first.text}`}>
+	<SiteHeader {t} {links} path="/photographie" />
+	<div class="heading">
+		<h1 class="display enter-rise">{tp.heading}</h1>
+		<p>{tp.intro}</p>
+	</div>
+	<section id="fiche" aria-label={tp.specimen}>
+		<img
+			class="photo enter-iris"
+			data-field="photo"
+			data-move="iris"
+			src={first.src}
+			alt={first.alt}
+			fetchpriority="high"
+		/>
+		<div class="card enter-up" data-field="card" data-move="up">
+			<div class="facts" aria-live="polite">
+				<h2 class="display" data-field="title">{first.title}</h2>
+				<p>
+					<span class="strong" data-field="common">{first.common}</span><br />
+					<span data-field="authority">{first.authority}</span>
 				</p>
+				<p class="biology" data-field="biology">{first.biology}</p>
+				<p class="strong" data-field="location">{first.location}</p>
 			</div>
-			<form
-				class="mt-6 w-full max-w-md space-y-4 md:mt-0"
-				method="post"
-				action="/api/contact"
-				data-contact-form
-			>
-				<div>
-					<label class="p-label" for="email-photo">{t.contact.email_label}</label>
-					<input
-						id="email-photo"
-						name="email"
-						type="email"
-						placeholder="you@email.com"
-						required
-						class="photo-input"
-					/>
-				</div>
-				<div>
-					<label class="p-label" for="subject-photo">{t.contact.subject_label}</label>
-					<input
-						id="subject-photo"
-						name="subject"
-						type="text"
-						placeholder={t.contact.subject_placeholder}
-						required
-						class="photo-input"
-					/>
-				</div>
-				<div>
-					<label class="p-label" for="message-photo">{t.contact.message_label}</label>
-					<textarea
-						id="message-photo"
-						name="message"
-						rows="4"
-						placeholder={t.contact.message_placeholder}
-						required
-						class="photo-input"
-					></textarea>
-				</div>
-				<p class="text-sm text-[color:var(--p-ink-2)]" data-contact-status aria-live="polite"></p>
-				<div class="flex flex-wrap gap-3">
-					<button type="submit" class="photo-cta">{t.contact.submit}</button>
-					<a href={homeHref} class="photo-outline">{tp.contact_cta}</a>
-				</div>
-			</form>
-		</section>
-	</main>
-
-	<SiteFooter {t} />
+			<a class="observation" data-field="inaturalist" href={first.inaturalist}>{tp.inaturalist}</a>
+			<div class="pager">
+				<button type="button" class="display stretch" data-step="-1">{tp.prev}</button>
+				<button type="button" class="display stretch" data-step="1">{tp.next}</button>
+				<span><span data-field="position">1</span> {tp.of} {total}</span>
+			</div>
+		</div>
+	</section>
 </div>
 
-<script
-	define:vars={{ sending: t.contact.sending, success: t.contact.success, error: t.contact.error }}
->
-	const form = document.querySelector('[data-contact-form]');
-	const statusEl = document.querySelector('[data-contact-status]');
+<main>
+	<section id="collection">
+		<div class="collection-head" data-group>
+			<h2 class="display title" data-move="rise">{tp.collection}</h2>
+			<div class="filters" role="group" aria-label={tp.filter_label}>
+				{filters.map((filter, index) => (
+					<button type="button" data-filter={filter.id} aria-pressed={index === 0 ? 'true' : 'false'}>
+						{filter.label}
+					</button>
+				))}
+			</div>
+		</div>
+		<div class="grid">
+			{photographyItems.map((item, index) => (
+				<button
+					type="button"
+					class:list={['tile', { big: index === 0, tall: item.portrait }]}
+					style={`background:${item.background};color:${item.text}`}
+					data-specimen={index}
+					data-collection={item.collection}
+					data-group
+				>
+					<Image
+						src={item.image}
+						alt=""
+						widths={index === 0 ? [600, 1200] : [400, 800]}
+						sizes={index === 0 ? '(max-width: 699px) 100vw, 45vw' : '(max-width: 699px) 100vw, 23vw'}
+						data-move="iris"
+					/>
+					<span class="caption">
+						<strong>{item.title}</strong>
+						<br />
+						{specimens[index].common}
+					</span>
+				</button>
+			))}
+		</div>
+	</section>
 
-	if (form && statusEl) {
-		form.addEventListener('submit', async (event) => {
-			event.preventDefault();
-			statusEl.textContent = sending;
+	<section id="contact" data-group>
+		<h2 class="display title" data-move="rise">{tp.contact_title}</h2>
+		<div>
+			<p>{tp.contact_text}</p>
+			<div class="contact-links">
+				<a href={`${localePath(t.lang, '/')}#contact`} class="button display stretch">{tp.contact_cta}</a>
+				<a href="https://www.instagram.com/anathos_microcosmos/">@anathos_microcosmos</a>
+				<a href="https://www.inaturalist.org/people/anathos_">iNaturalist</a>
+			</div>
+		</div>
+	</section>
+</main>
+<SiteFooter {t} compact />
 
-			const response = await fetch(form.action, {
-				method: 'POST',
-				body: new FormData(form)
-			});
-
-			if (response.ok) {
-				form.reset();
-				statusEl.textContent = success;
-				return;
-			}
-
-			const data = await response.json().catch(() => ({}));
-			statusEl.textContent = data?.message || error;
-		});
-	}
-</script>
+<script type="application/json" id="specimens" set:html={JSON.stringify(specimens).replace(/</g, '\\u003c')} />
 
 <script>
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	import { play } from '../../scripts/motion';
 
-	// --- Scroll reveals (blur-to-focus, staggered) ---------------------------
-	const revealTargets = document.querySelectorAll('.p-reveal, .p-underline');
-	if (reduceMotion || !('IntersectionObserver' in window)) {
-		revealTargets.forEach((el) => el.classList.add('is-visible'));
-	} else {
-		const observer = new IntersectionObserver(
-			(entries, obs) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						entry.target.classList.add('is-visible');
-						obs.unobserve(entry.target);
-					}
-				});
-			},
-			{ rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
-		);
-		revealTargets.forEach((el) => observer.observe(el));
+	type Specimen = {
+		title: string;
+		common: string;
+		authority: string;
+		location: string;
+		biology: string;
+		inaturalist: string;
+		src: string;
+		alt: string;
+		portrait: boolean;
+		background: string;
+		text: string;
+	};
+
+	const specimens: Specimen[] = JSON.parse(document.getElementById('specimens')!.textContent!);
+	const field = <T extends HTMLElement>(name: string) =>
+		document.querySelector<T>(`[data-field="${name}"]`)!;
+	const page = document.getElementById('page-top')!;
+	const photo = field<HTMLImageElement>('photo');
+	const card = field('card');
+	const link = field<HTMLAnchorElement>('inaturalist');
+	let current = 0;
+
+	async function show(index: number) {
+		current = (index + specimens.length) % specimens.length;
+		const wanted = current;
+		const specimen = specimens[wanted];
+
+		// Wait for the photo, so it never opens on the previous one.
+		const loader = new Image();
+		loader.src = specimen.src;
+		await loader.decode().catch(() => undefined);
+		if (wanted !== current) return;
+
+		photo.src = specimen.src;
+		photo.alt = specimen.alt;
+		photo.classList.toggle('portrait', specimen.portrait);
+		page.style.backgroundColor = specimen.background;
+		page.style.color = specimen.text;
+		for (const name of ['title', 'common', 'authority', 'biology', 'location'] as const) {
+			field(name).textContent = specimen[name];
+		}
+		field('position').textContent = String(wanted + 1);
+		link.hidden = !specimen.inaturalist;
+		link.href = specimen.inaturalist;
+		play(photo);
+		play(card);
 	}
 
-	// --- Card 3D tilt on pointer --------------------------------------------
-	if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
-		document.querySelectorAll('[data-tilt]').forEach((card) => {
-			const el = card as HTMLElement;
-			el.addEventListener('pointermove', (event) => {
-				const rect = el.getBoundingClientRect();
-				const px = (event.clientX - rect.left) / rect.width - 0.5;
-				const py = (event.clientY - rect.top) / rect.height - 0.5;
-				el.style.setProperty('--tilt-y', `${px * 6}deg`);
-				el.style.setProperty('--tilt-x', `${-py * 6}deg`);
+	document.querySelectorAll<HTMLElement>('[data-step]').forEach((button) =>
+		button.addEventListener('click', () => show(current + Number(button.dataset.step)))
+	);
+
+	const tiles = document.querySelectorAll<HTMLElement>('[data-specimen]');
+	tiles.forEach((tile) =>
+		tile.addEventListener('click', () => {
+			show(Number(tile.dataset.specimen));
+			document.getElementById('fiche')!.scrollIntoView();
+		})
+	);
+
+	const filters = document.querySelectorAll<HTMLElement>('[data-filter]');
+	filters.forEach((filter) =>
+		filter.addEventListener('click', () => {
+			filters.forEach((other) => other.setAttribute('aria-pressed', String(other === filter)));
+			tiles.forEach((tile) => {
+				tile.hidden =
+					filter.dataset.filter !== 'all' && filter.dataset.filter !== tile.dataset.collection;
 			});
-			el.addEventListener('pointerleave', () => {
-				el.style.setProperty('--tilt-y', '0deg');
-				el.style.setProperty('--tilt-x', '0deg');
-			});
-		});
+		})
+	);
+</script>
+
+<style>
+	[hidden] {
+		display: none !important;
 	}
 
-	// --- Lightbox: open, close, prev/next, swipe, focus restore --------------
-	const dialogs = Array.from(
-		document.querySelectorAll('[data-photo-dialog]')
-	) as HTMLDialogElement[];
-	let lastTrigger: HTMLElement | null = null;
-
-	function siblingDialog(dialog: HTMLDialogElement, direction: number): HTMLDialogElement | null {
-		const collection = dialog.getAttribute('data-photo-collection');
-		const index = Number(dialog.getAttribute('data-photo-index'));
-		const group = dialogs.filter(
-			(candidate) => candidate.getAttribute('data-photo-collection') === collection
-		);
-		if (!group.length || Number.isNaN(index)) return null;
-		const next = (index + direction + group.length) % group.length;
-		return group[next] ?? null;
+	.top {
+		transition: background-color 0.5s;
 	}
 
-	function navigate(dialog: HTMLDialogElement, direction: number) {
-		const sibling = siblingDialog(dialog, direction);
-		if (sibling) {
-			dialog.close();
-			sibling.showModal();
+	.heading {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+		gap: 16px 64px;
+		align-items: end;
+		padding: 12px var(--gutter) 36px;
+	}
+
+	h1 {
+		font-size: clamp(40px, 6vw, 92px);
+		line-height: 0.92;
+		letter-spacing: -0.03em;
+	}
+
+	.heading p,
+	#contact p {
+		max-width: 520px;
+	}
+
+	#fiche {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	.photo {
+		flex: 2 1 600px;
+		min-width: 0;
+		width: 100%;
+		height: clamp(280px, 50vw, 720px);
+		background: #030303;
+		object-fit: cover;
+	}
+
+	.photo.portrait {
+		object-fit: contain;
+	}
+
+	.card {
+		display: flex;
+		flex: 1 1 360px;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+		min-width: 0;
+		padding: 32px max(20px, 2.6vw);
+	}
+
+	.facts {
+		display: grid;
+		gap: 16px;
+	}
+
+	.facts h2 {
+		font-size: clamp(28px, 2.9vw, 42px);
+		font-style: italic;
+		line-height: 1;
+		overflow-wrap: anywhere;
+	}
+
+	.biology {
+		font-size: 17px;
+	}
+
+	.observation,
+	.contact-links a:not(.button) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 600;
+	}
+
+	.pager {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-top: auto;
+	}
+
+	.pager button {
+		min-height: 52px;
+		padding: 0 20px;
+		border: 3px solid currentColor;
+		border-radius: 4px;
+		background: transparent;
+		font-size: 17px;
+		font-weight: 800;
+	}
+
+	#collection {
+		padding: 88px var(--gutter) 104px;
+	}
+
+	.collection-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: end;
+		gap: 24px 48px;
+		padding-bottom: 40px;
+	}
+
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.filters button {
+		min-height: 48px;
+		padding: 0 18px;
+		border: 3px solid var(--ink);
+		border-radius: 4px;
+		background: var(--paper);
+		font-size: 17px;
+		font-weight: 600;
+	}
+
+	.filters button[aria-pressed='true'] {
+		background: var(--ink);
+		color: var(--paper);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+		grid-auto-flow: dense;
+		gap: 20px;
+	}
+
+	.tile {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		padding: 0;
+		border: 0;
+		text-align: left;
+	}
+
+	.tile img {
+		flex: 1 1 auto;
+		width: 100%;
+		min-height: 0;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.caption {
+		padding: 12px 14px 16px;
+		line-height: 1.35;
+	}
+
+	.caption strong {
+		font-style: italic;
+		overflow-wrap: anywhere;
+	}
+
+	@media (min-width: 700px) {
+		.big {
+			grid-column: span 2;
+		}
+
+		.big,
+		.tall {
+			grid-row: span 2;
+		}
+
+		.big img,
+		.tall img {
+			flex-basis: 0;
 		}
 	}
 
-	document.querySelectorAll('[data-open-photo]').forEach((button) => {
-		button.addEventListener('click', () => {
-			const id = button.getAttribute('data-open-photo');
-			const dialog = id ? (document.getElementById(id) as HTMLDialogElement | null) : null;
-			if (dialog instanceof HTMLDialogElement && typeof dialog.showModal === 'function') {
-				lastTrigger = button as HTMLElement;
-				dialog.showModal();
-			}
-		});
-	});
+	#contact {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+		gap: 24px 64px;
+		align-items: end;
+		padding: 88px var(--gutter);
+		background: var(--orange);
+	}
 
-	dialogs.forEach((dialog) => {
-		// Click outside the panel closes.
-		dialog.addEventListener('click', (event) => {
-			if (event.target === dialog) dialog.close();
-		});
-
-		// Restore focus to the card that opened it.
-		dialog.addEventListener('close', () => {
-			lastTrigger?.focus();
-		});
-
-		dialog.querySelector('[data-photo-prev]')?.addEventListener('click', () =>
-			navigate(dialog, -1)
-		);
-		dialog.querySelector('[data-photo-next]')?.addEventListener('click', () =>
-			navigate(dialog, 1)
-		);
-
-		dialog.addEventListener('keydown', (event) => {
-			if (!(event instanceof KeyboardEvent)) return;
-			if (event.key === 'ArrowRight') {
-				event.preventDefault();
-				navigate(dialog, 1);
-			} else if (event.key === 'ArrowLeft') {
-				event.preventDefault();
-				navigate(dialog, -1);
-			}
-		});
-
-		// Touch swipe on the image stage.
-		const stage = dialog.querySelector('.photo-dialog__stage');
-		let startX = 0;
-		stage?.addEventListener(
-			'touchstart',
-			(event) => {
-				startX = (event as TouchEvent).changedTouches[0].clientX;
-			},
-			{ passive: true }
-		);
-		stage?.addEventListener(
-			'touchend',
-			(event) => {
-				const dx = (event as TouchEvent).changedTouches[0].clientX - startX;
-				if (Math.abs(dx) > 60) navigate(dialog, dx < 0 ? 1 : -1);
-			},
-			{ passive: true }
-		);
-	});
-</script>
+	.contact-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 26px;
+		margin-top: 20px;
+	}
+</style>

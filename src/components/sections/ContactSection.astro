@@ -1,101 +1,151 @@
 ---
 import type { Translations } from '../../i18n/translations';
-const { t } = Astro.props as { t: Translations };
+
+interface Props {
+	t: Translations;
+}
+
+const { t } = Astro.props;
+const text = t.contact;
 ---
 
-<section id="contact" class="relative z-10 mx-auto w-full max-w-6xl px-6 pb-24">
-	<div class="grid gap-10 md:grid-cols-[1.1fr_0.9fr]">
-		<div class="fade-up space-y-5">
-			<p class="text-xs uppercase tracking-[0.35em] text-[color:var(--ink-2)]">{t.contact.label}</p>
-			<h2 class="text-3xl font-semibold">{t.contact.title}</h2>
-			<p class="text-[color:var(--ink-1)]">{t.contact.subtitle}</p>
-			<div class="space-y-3 text-sm text-[color:var(--ink-1)]">
-				<p>Email: <a href="mailto:eanathos@gmail.com" class="transition hover:text-[color:var(--ink-0)]">eanathos@gmail.com</a></p>
-				<p>
-					Github:
-					<a
-						href="https://github.com/EAnathos"
-						target="_blank"
-						rel="noreferrer"
-						class="transition hover:text-[color:var(--ink-0)]"
-					>
-						github.com/EAnathos
-					</a>
-				</p>
-			</div>
+<section id="contact" data-group>
+	<h2 class="display title" data-move="rise">{text.title}</h2>
+	<form
+		method="post"
+		action="/api/contact"
+		data-contact-form
+		data-sending={text.sending}
+		data-success={text.success}
+		data-error={text.error}
+	>
+		<div data-move="write">
+			{text.subject_before}{' '}
+			<input
+				class="subject"
+				name="subject"
+				type="text"
+				required
+				aria-label={text.subject_label}
+				placeholder={text.subject_placeholder}
+			/>
 		</div>
-		<form
-			class="fade-up fade-up-1 space-y-4 rounded-3xl border border-[rgba(44,166,255,0.18)] bg-[rgba(6,15,36,0.75)] p-6"
-			method="post"
-			action="/api/contact"
-			data-contact-form
-		>
-			<div>
-				<label class="text-xs uppercase tracking-[0.3em] text-[color:var(--ink-2)]" for="email">{t.contact.email_label}</label>
-				<input
-					id="email"
-					name="email"
-					type="email"
-					placeholder="you@company.com"
-					required
-					class="mt-2 w-full rounded-2xl border border-[rgba(44,166,255,0.2)] bg-[rgba(7,20,46,0.9)] px-4 py-3 text-sm text-[color:var(--ink-0)] placeholder:text-[color:var(--ink-2)]"
-				/>
-			</div>
-			<div>
-				<label class="text-xs uppercase tracking-[0.3em] text-[color:var(--ink-2)]" for="subject">{t.contact.subject_label}</label>
-				<input
-					id="subject"
-					name="subject"
-					type="text"
-					placeholder={t.contact.subject_placeholder}
-					required
-					class="mt-2 w-full rounded-2xl border border-[rgba(44,166,255,0.2)] bg-[rgba(7,20,46,0.9)] px-4 py-3 text-sm text-[color:var(--ink-0)] placeholder:text-[color:var(--ink-2)]"
-				/>
-			</div>
-			<div>
-				<label class="text-xs uppercase tracking-[0.3em] text-[color:var(--ink-2)]" for="message">{t.contact.message_label}</label>
-				<textarea
-					id="message"
-					name="message"
-					rows="4"
-					placeholder={t.contact.message_placeholder}
-					required
-					class="mt-2 w-full rounded-2xl border border-[rgba(44,166,255,0.2)] bg-[rgba(7,20,46,0.9)] px-4 py-3 text-sm text-[color:var(--ink-0)] placeholder:text-[color:var(--ink-2)]"
-				></textarea>
-			</div>
-			<p class="text-sm text-[color:var(--ink-2)]" data-contact-status aria-live="polite"></p>
-			<button
-				type="submit"
-				class="w-full rounded-full bg-[color:var(--accent-0)] px-6 py-3 text-sm font-semibold text-[#040b1e] transition hover:brightness-110"
-			>
-				{t.contact.submit}
-			</button>
-		</form>
-	</div>
+		<div data-move="write">
+			{text.message_before}
+			<textarea
+				name="message"
+				rows="2"
+				required
+				aria-label={text.message_label}
+				placeholder={text.message_placeholder}></textarea>
+		</div>
+		<div data-move="write">
+			{text.email_before}{' '}
+			<input
+				class="email"
+				name="email"
+				type="email"
+				required
+				autocomplete="email"
+				aria-label={text.email_label}
+				placeholder={text.email_placeholder}
+			/>
+		</div>
+		<div class="send">
+			<button type="submit" class="button display stretch">{text.submit}</button>
+			<p role="status" data-contact-status>{text.idle}</p>
+		</div>
+	</form>
 </section>
 
-<script define:vars={{ sending: t.contact.sending, success: t.contact.success, error: t.contact.error }}>
-	const form = document.querySelector('[data-contact-form]');
-	const statusEl = document.querySelector('[data-contact-status]');
+<script>
+	const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+	const status = form?.querySelector<HTMLElement>('[data-contact-status]');
+	const button = form?.querySelector('button');
 
-	if (form && statusEl) {
+	if (form && status && button) {
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
-			statusEl.textContent = sending;
-
-			const response = await fetch(form.action, {
-				method: 'POST',
-				body: new FormData(form),
-			});
-
-			if (response.ok) {
-				form.reset();
-				statusEl.textContent = success;
-				return;
-			}
-
-			const data = await response.json().catch(() => ({}));
-			statusEl.textContent = data?.message || error;
+			status.textContent = form.dataset.sending ?? '';
+			button.disabled = true;
+			const ok = await fetch(form.action, { method: 'POST', body: new FormData(form) }).then(
+				(response) => response.ok,
+				() => false
+			);
+			button.disabled = false;
+			if (ok) form.reset();
+			status.textContent = (ok ? form.dataset.success : form.dataset.error) ?? '';
 		});
 	}
 </script>
+
+<style>
+	section {
+		padding: 56px var(--gutter);
+	}
+
+	form {
+		max-width: 1180px;
+		margin-top: 32px;
+		font-size: clamp(24px, 2.8vw, 40px);
+		font-weight: 500;
+		line-height: 1.6;
+	}
+
+	input,
+	textarea {
+		max-width: 100%;
+		min-height: 44px;
+		padding: 0 0.1em;
+		border: 0;
+		border-bottom: 4px solid var(--orange);
+		border-radius: 0;
+		background: transparent;
+	}
+
+	::placeholder {
+		color: #6b6259;
+		opacity: 1;
+	}
+
+	.subject {
+		width: 9.5em;
+	}
+
+	.email {
+		width: 11em;
+	}
+
+	textarea {
+		display: block;
+		width: 100%;
+		margin-bottom: 12px;
+		line-height: 1.4;
+		resize: vertical;
+	}
+
+	.send {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px 28px;
+		padding-top: 36px;
+	}
+
+	.send p {
+		max-width: 460px;
+		font-size: 18px;
+		line-height: 1.5;
+	}
+
+	.button {
+		min-height: 68px;
+		padding: 0 36px;
+		font-size: 24px;
+	}
+
+	.button:disabled {
+		opacity: 0.6;
+		cursor: progress;
+	}
+</style>

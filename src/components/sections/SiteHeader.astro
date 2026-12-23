@@ -1,67 +1,57 @@
 ---
-import { Image } from 'astro:assets';
-import logoImage from '../../assets/logo.png';
-import type { Translations } from '../../i18n/translations';
-
-type NavLink = {
-	href: string;
-	label: string;
-};
+import { localePath, type Translations } from '../../i18n/translations';
 
 interface Props {
-	navLinks?: NavLink[];
 	t: Translations;
-	currentPath?: string;
+	links: { href: string; label: string }[];
+	path: '/' | '/photographie';
 }
 
-const { t, currentPath = '/' } = Astro.props as Props;
-
-const defaultNavLinks: NavLink[] = [
-	{ href: '#a-propos', label: t.nav.about },
-	{ href: '#competences', label: t.nav.skills },
-	{ href: '#projets', label: t.nav.projects },
-	{ href: t.lang === 'en' ? '/en/photographie' : '/photographie', label: t.nav.photography },
-	{ href: '#contact', label: t.nav.contact },
-];
-
-const { navLinks = defaultNavLinks } = Astro.props as Props;
-
+const { t, links, path } = Astro.props;
 const otherLang = t.lang === 'fr' ? 'en' : 'fr';
-const otherLangLabel = t.lang === 'fr' ? 'EN' : 'FR';
-const otherLangHref = t.lang === 'fr' ? `/en${currentPath === '/' ? '' : currentPath}` : currentPath.replace(/^\/en/, '') || '/';
 ---
 
-<header class="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-   <a href={t.lang === 'en' ? '/en' : '/'} class="flex items-center gap-3 group" style="text-decoration: none;">
-	   <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[rgba(10,61,154,0.35)] ring-1 ring-[rgba(44,166,255,0.35)]">
-		   <Image
-			   src={logoImage}
-			   alt="Logo EAnathos"
-			   width={64}
-			   height={64}
-			   loading="eager"
-			   class="h-8 w-8"
-		   />
-	   </div>
-	   <div>
-		   <p class="text-sm uppercase tracking-[0.2em] text-[color:var(--ink-2)]">Portfolio</p>
-		   <p class="text-lg font-semibold">EAnathos</p>
-	   </div>
-   </a>
-   <div class="hidden items-center gap-8 md:flex">
-	   <nav class="flex items-center gap-8 text-sm font-medium text-[color:var(--ink-1)]">
-		   {navLinks.map((link) => (
-			   <a class="transition hover:text-[color:var(--ink-0)]" href={link.href}>
-				   {link.label}
-			   </a>
-		   ))}
-	   </nav>
-	   <a
-		   href={otherLangHref}
-		   class="flex h-8 w-12 items-center justify-center rounded-full border border-[rgba(44,166,255,0.35)] text-xs font-semibold text-[color:var(--ink-1)] transition hover:border-[rgba(44,166,255,0.7)] hover:text-[color:var(--ink-0)]"
-		   aria-label={`Switch to ${otherLang === 'en' ? 'English' : 'Français'}`}
-	   >
-		   {otherLangLabel}
-	   </a>
-   </div>
+<header id="top">
+	<a href={localePath(t.lang, '/')} class="logo display stretch">Anathos</a>
+	<nav aria-label={t.nav.label}>
+		{links.map((link) => <a href={link.href}>{link.label}</a>)}
+		<a
+			href={localePath(otherLang, path)}
+			lang={otherLang}
+			hreflang={otherLang}
+			aria-label={otherLang === 'en' ? 'English version' : 'Version française'}
+		>
+			{otherLang.toUpperCase()}
+		</a>
+	</nav>
 </header>
+
+<style>
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 4px 32px;
+		padding: 20px var(--gutter);
+	}
+
+	header a {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+	}
+
+	.logo {
+		font-size: 26px;
+		text-decoration: none;
+	}
+
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 clamp(12px, 2vw, 26px);
+		font-weight: 600;
+		font-size: 16px;
+	}
+</style>
