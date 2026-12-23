@@ -69,7 +69,7 @@ export const POST: APIRoute = async ({ request }) => {
             </div>
           </div>
           <footer style="border-top:1px solid rgba(44,166,255,0.12);padding:24px 0;text-align:center;color:#7f92b9;font-size:14px;background:#08122b;">
-            © 2026 EAnathos. Tous droits réservés.<br>
+            © 2026 Nathaël MARTINELLE. Tous droits réservés.<br>
             <a href="mailto:eanathos@gmail.com" style="color:#2ca6ff;text-decoration:none;">eanathos@gmail.com</a>
           </footer>
         </body>

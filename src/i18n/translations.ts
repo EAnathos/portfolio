@@ -3,8 +3,8 @@ export type Lang = 'fr' | 'en';
 const fr = {
 	lang: 'fr' as Lang,
 	home: {
-		title: 'EAnathos | Portfolio',
-		description: "Portfolio d'EAnathos, développeur full stack et passionné de macrophotographie."
+		title: 'Nathaël MARTINELLE | Portfolio',
+		description: "Portfolio de Nathaël MARTINELLE, développeur full stack et passionné de macrophotographie."
 	},
 	nav: {
 		label: 'Navigation principale',
@@ -21,7 +21,7 @@ const fr = {
 		line1: "L'ordinaire,",
 		line2: 'avec style.',
 		intro:
-			'Je suis EAnathos, étudiant en Master Développement Full Stack. Je conçois des expériences web solides et, à côté, je photographie des fourmis de très près.',
+			'Je suis Nathaël MARTINELLE, étudiant en Master Développement Full Stack. Je conçois des expériences web solides et, à côté, je photographie des fourmis de très près.',
 		cta: 'Voir mes projets',
 		hired: 'Pas de CV à télécharger : je ne suis pas en recherche pour le moment.',
 		looking: 'Je suis en recherche de job :',
@@ -33,9 +33,9 @@ const fr = {
 		lead: "Et les choses banales, j'aime leur donner du style. Un menu, un bouton, un formulaire : tout le monde en fait, raison de plus pour les soigner.",
 		p1: "Je construis des produits web efficaces, pensés pour durer. J'aime travailler en équipe avec tous les profils afin de transformer une idée en interface lisible, rapide et accessible.",
 		p2: "Côté photo, ma passion pour les fourmis m'a conduit à passer l'œil dans l'objectif, pour capturer des moments authentiques de ce qu'on oublie parfois de regarder.",
-		portrait_alt: "Portrait d'EAnathos",
+		portrait_alt: "Portrait de Nathaël MARTINELLE",
 		card: [
-			['Nom vernaculaire', 'EAnathos'],
+			['Nom vernaculaire', 'Nathaël MARTINELLE'],
 			['Milieu', 'Master Développement Full Stack'],
 			['Comportement', 'Social, travaille en équipe avec tous les profils'],
 			['Signe distinctif', "S'arrête pour regarder les fourmis"]
@@ -75,9 +75,9 @@ const fr = {
 			image_alt: 'Quatre captures en jeu des créatures de Sunrise Creatures'
 		},
 		seleniumScreenshot: {
-			text: "Un outil de régression visuelle : il compare le rendu d'un site entre deux versions de Firefox, via des scénarios de navigation Selenium. Ici, une différence sur 0,016 % de l'image. Fais glisser pour la trouver.",
+			text: "Un outil de régression visuelle : il compare le rendu d'un site entre deux versions de Firefox, via des scénarios de navigation Selenium. Ici, il a comparé ce site : le bord du tampon change, soit 0,39 % de l'image. Fais glisser pour voir.",
 			link: 'Installer depuis PyPI',
-			before_alt: "Rendu d'une page sous Firefox 152",
+			before_alt: "Rendu d'une page sous Firefox 160",
 			after_alt: 'Même page sous Firefox 128, différence encadrée',
 			slider: 'Position de la comparaison'
 		},
@@ -101,7 +101,7 @@ const fr = {
 	},
 	contact: {
 		title: 'Écris-moi.',
-		subject_before: "Bonjour EAnathos, je t'écris à propos de",
+		subject_before: "Bonjour Nathaël, je t'écris à propos de",
 		subject_label: 'Sujet',
 		subject_placeholder: 'une collaboration',
 		message_before: 'En deux mots :',
@@ -122,9 +122,9 @@ const fr = {
 		top: 'Remonter'
 	},
 	photography_page: {
-		title: 'EAnathos | Photographie',
+		title: 'Nathaël MARTINELLE | Photographie',
 		description:
-			"Portfolio photographique d'EAnathos : macrophotographies de fourmis, d'autres arthropodes et de quelques vertébrés.",
+			"Portfolio photographique de Nathaël MARTINELLE : macrophotographies de fourmis, d'autres arthropodes et de quelques vertébrés.",
 		heading: "Ce qu'on oublie de regarder.",
 		intro:
 			"Observation rapprochée des arthropodes et d'autres petits organismes. Choisis une bête : la page prend ses couleurs.",
@@ -152,8 +152,8 @@ export type Translations = typeof fr;
 const en: Translations = {
 	lang: 'en',
 	home: {
-		title: 'EAnathos | Portfolio',
-		description: 'Portfolio of EAnathos, full stack developer and macrophotography enthusiast.'
+		title: 'Nathaël MARTINELLE | Portfolio',
+		description: 'Portfolio of Nathaël MARTINELLE, full stack developer and macrophotography enthusiast.'
 	},
 	nav: {
 		label: 'Main navigation',
@@ -170,7 +170,7 @@ const en: Translations = {
 		line1: 'The ordinary,',
 		line2: 'with style.',
 		intro:
-			"I'm EAnathos, a Master's student in Full Stack Development. I craft solid web experiences and, on the side, I photograph ants from very close up.",
+			"I'm Nathaël MARTINELLE, a Master's student in Full Stack Development. I craft solid web experiences and, on the side, I photograph ants from very close up.",
 		cta: 'See my projects',
 		hired: "No CV to download: I'm not looking for a job at the moment.",
 		looking: "I'm looking for a job:",
@@ -182,9 +182,9 @@ const en: Translations = {
 		lead: 'And I like giving everyday things some style. A menu, a button, a form: everybody makes them, all the more reason to take care of them.',
 		p1: 'I build efficient web products made to last. I enjoy working with people from every background to turn an idea into a readable, fast and accessible interface.',
 		p2: 'On the photography side, my passion for ants led me to look through the lens and capture authentic moments of what we sometimes forget to notice.',
-		portrait_alt: 'Portrait of EAnathos',
+		portrait_alt: 'Portrait of Nathaël MARTINELLE',
 		card: [
-			['Common name', 'EAnathos'],
+			['Common name', 'Nathaël MARTINELLE'],
 			['Habitat', "Master's in Full Stack Development"],
 			['Behaviour', 'Social, works in teams with all kinds of people'],
 			['Field mark', 'Stops to look at ants']
@@ -224,9 +224,9 @@ const en: Translations = {
 			image_alt: 'Four in-game captures of the creatures from Sunrise Creatures'
 		},
 		seleniumScreenshot: {
-			text: "A visual regression tool: it compares a website's rendering between two Firefox versions, through Selenium navigation scenarios. Here, a difference on 0.016% of the image. Drag to find it.",
+			text: "A visual regression tool: it compares a website's rendering between two Firefox versions, through Selenium navigation scenarios. Here, it compared this very site: the edge of the stamp changes, 0.39% of the image. Drag to see it.",
 			link: 'Install from PyPI',
-			before_alt: 'A page rendered in Firefox 152',
+			before_alt: 'A page rendered in Firefox 160',
 			after_alt: 'The same page in Firefox 128, with the difference outlined',
 			slider: 'Comparison position'
 		},
@@ -250,7 +250,7 @@ const en: Translations = {
 	},
 	contact: {
 		title: 'Write to me.',
-		subject_before: "Hi EAnathos, I'm writing about",
+		subject_before: "Hi Nathaël, I'm writing about",
 		subject_label: 'Subject',
 		subject_placeholder: 'a collaboration',
 		message_before: 'In a few words:',
@@ -271,9 +271,9 @@ const en: Translations = {
 		top: 'Back to top'
 	},
 	photography_page: {
-		title: 'EAnathos | Photography',
+		title: 'Nathaël MARTINELLE | Photography',
 		description:
-			"EAnathos's photography portfolio: macro shots of ants, other arthropods and a few vertebrates.",
+			"Nathaël MARTINELLE's photography portfolio: macro shots of ants, other arthropods and a few vertebrates.",
 		heading: 'What we forget to look at.',
 		intro:
 			'Close observation of arthropods and other small organisms. Pick a creature: the page takes on its colours.',
