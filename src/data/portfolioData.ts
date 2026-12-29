@@ -79,7 +79,6 @@ export const projects = {
 	apprentiMyrmecologue: {
 		title: "L'apprenti myrmécologue naturaliste",
 		web: 'https://apprenti-myrmecologue.anathos.me/',
-		github: 'https://github.com/EAnathos/apprenti-myrmecologue',
 		tags: ['JavaScript', 'Python', 'PWA', 'GitHub Pages'],
 		/** The key, with its first question ("does it have wings?") already answered. */
 		answers: {
