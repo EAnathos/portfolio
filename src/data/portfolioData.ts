@@ -76,6 +76,16 @@ export const projects = {
 		github: 'https://github.com/EAnathos/ant-anatomy',
 		tags: ['React', 'TypeScript', 'Vite', 'SVG']
 	},
+	apprentiMyrmecologue: {
+		title: "L'apprenti myrmécologue naturaliste",
+		web: 'https://apprenti-myrmecologue.anathos.me/',
+		tags: ['JavaScript', 'Python', 'PWA', 'GitHub Pages'],
+		/** The key, with its first question ("does it have wings?") already answered. */
+		answers: {
+			yes: 'https://apprenti-myrmecologue.anathos.me/cle.html?r=sttad-2ij',
+			no: 'https://apprenti-myrmecologue.anathos.me/cle.html?r=sttad-qwd'
+		}
+	},
 	puzzle: {
 		title: 'Puzzle Multiplayer',
 		web: 'https://puzzle.anathos.me/',

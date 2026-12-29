@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import antAnatomyPreview from '../../assets/projects/previews/ant-anatomy.jpg';
+import keyNo from '../../assets/projects/key/messor-structor-worker.webp';
+import keyYes from '../../assets/projects/key/camponotus-aethiops-queen.webp';
 import sunrisePreview from '../../assets/projects/previews/sunrise-creatures.jpg';
 import { projects } from '../../data/portfolioData';
 import type { Translations } from '../../i18n/translations';
@@ -13,7 +15,12 @@ interface Props {
 
 const { t } = Astro.props;
 const text = t.projects;
-const { antAnatomy, puzzle, sunriseCreatures, seleniumScreenshot, scholarWatcher } = projects;
+const { antAnatomy, apprentiMyrmecologue, puzzle, sunriseCreatures, seleniumScreenshot, scholarWatcher } = projects;
+const key = text.apprentiMyrmecologue;
+const answers = [
+	{ label: key.yes, href: apprentiMyrmecologue.answers.yes, image: keyYes, alt: key.yes_alt },
+	{ label: key.no, href: apprentiMyrmecologue.answers.no, image: keyNo, alt: key.no_alt }
+];
 ---
 
 <section id="projets">
@@ -35,6 +42,34 @@ const { antAnatomy, puzzle, sunriseCreatures, seleniumScreenshot, scholarWatcher
 		<a href={antAnatomy.web} class="shot" data-move="right" tabindex="-1">
 			<Image src={antAnatomyPreview} alt={text.antAnatomy.image_alt} />
 		</a>
+	</article>
+
+	<article class="key" data-group>
+		<div class="stack-y">
+			<h3 class="display subtitle" lang="fr" data-move="rise">{apprentiMyrmecologue.title}</h3>
+			<p>{key.text}</p>
+			<p class="strong">{apprentiMyrmecologue.tags.join(', ')}</p>
+			<div class="links">
+				<a href={apprentiMyrmecologue.web}>{key.link}</a>
+			</div>
+		</div>
+		<div>
+			<p class="display question" id="key-question">{key.question}</p>
+			<p>{key.hint}</p>
+			<div class="answers" role="group" aria-labelledby="key-question">
+				{
+					answers.map(({ label, href, image, alt }) => (
+						<a href={href} data-move="up">
+							<Image src={image} alt={alt} />
+							<span class="display">{label}</span>
+						</a>
+					))
+				}
+			</div>
+			<p class="credit">
+				{key.credit} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+			</p>
+		</div>
 	</article>
 
 	<article class="game" data-group>
@@ -155,6 +190,71 @@ const { antAnatomy, puzzle, sunriseCreatures, seleniumScreenshot, scholarWatcher
 		object-position: left top;
 	}
 
+	.key {
+		padding-block: 72px;
+		background: var(--orange);
+	}
+
+	.key .stack-y {
+		max-width: 560px;
+	}
+
+	.key .subtitle {
+		font-size: clamp(32px, 3.4vw, 50px);
+	}
+
+	.question {
+		margin-bottom: 8px;
+		font-size: clamp(26px, 2.8vw, 38px);
+		font-weight: 800;
+		line-height: 1.05;
+	}
+
+	.answers {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(12px, 1.6vw, 24px);
+		margin: 22px 0 14px;
+	}
+
+	.answers a {
+		border: 3px solid var(--ink);
+		background: var(--paper);
+		text-decoration: none;
+	}
+
+	.answers img {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+
+	.answers span {
+		display: block;
+		padding: 12px 16px;
+		font-size: clamp(22px, 2vw, 28px);
+		transition: font-stretch 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+	}
+
+	.answers a:hover,
+	.answers a:focus-visible {
+		background: var(--ink);
+		color: var(--paper);
+	}
+
+	.answers a:focus-visible {
+		outline-color: var(--ink);
+	}
+
+	.answers a:hover span,
+	.answers a:focus-visible span {
+		font-stretch: 145%;
+	}
+
+	.credit {
+		font-size: 15px;
+	}
+
 	.game {
 		background: var(--ink);
 		color: var(--paper);
@@ -239,6 +339,7 @@ const { antAnatomy, puzzle, sunriseCreatures, seleniumScreenshot, scholarWatcher
 			grid-template-columns: 1fr 2fr;
 		}
 
+		.key,
 		.game,
 		.bot {
 			grid-template-columns: 1fr 1fr;
@@ -252,6 +353,12 @@ const { antAnatomy, puzzle, sunriseCreatures, seleniumScreenshot, scholarWatcher
 		/* Blocky, Minecraft-like edge */
 		.captures img {
 			clip-path: polygon(9% 0, 100% 0, 100% 100%, 3% 100%, 3% 88%, 0 88%, 0 70%, 6% 70%, 6% 52%, 3% 52%, 3% 34%, 9% 34%, 9% 18%, 6% 18%, 6% 8%, 9% 8%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.answers span {
+			transition: none;
 		}
 	}
 </style>
