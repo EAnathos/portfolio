@@ -60,9 +60,9 @@ const fr = {
 		intro: 'Six, chacun présenté à sa façon. Deux se manipulent ici même.',
 		code: 'Code sur GitHub',
 		antAnatomy: {
-			text: "Un atlas anatomique interactif de la fourmi : des planches à explorer structure par structure, des modes Trouver, Nommer et Relier pour s'entraîner, et un glossaire sourcé. En français et en anglais.",
-			link: "Explorer l'atlas",
-			image_alt: "Capture de l'atlas : planche d'une ouvrière Neoponera verenae"
+			text: "Des planches anatomiques interactives de la fourmi, à explorer structure par structure, avec des modes Trouver, Nommer et Relier pour s'entraîner, et un glossaire sourcé. En français et en anglais.",
+			link: "Explorer les planches",
+			image_alt: "Capture du site : planche d'une ouvrière Neoponera verenae"
 		},
 		apprentiMyrmecologue: {
 			text: "Un site pour mettre un nom sur les fourmis de France hexagonale et de Corse : une clé d'identification en photos, 284 fiches d'espèces avec leur carte, un comparateur et des exercices. Il s'enregistre sur le téléphone pour servir sur le terrain, sans réseau.",
@@ -220,9 +220,9 @@ const en: Translations = {
 		intro: 'Six of them, each shown in its own way. Two can be played with right here.',
 		code: 'Code on GitHub',
 		antAnatomy: {
-			text: 'An interactive atlas of ant anatomy: plates to explore structure by structure, Find, Name and Match modes to practise, and a sourced glossary. In French and English.',
-			link: 'Explore the atlas',
-			image_alt: 'Screenshot of the atlas: plate of a Neoponera verenae worker'
+			text: 'Interactive plates of ant anatomy, to explore structure by structure, with Find, Name and Match modes to practise, and a sourced glossary. In French and English.',
+			link: 'Explore the plates',
+			image_alt: 'Screenshot of the site: plate of a Neoponera verenae worker'
 		},
 		apprentiMyrmecologue: {
 			text: 'A website to put a name on the ants of mainland France and Corsica: a photo identification key, 284 species sheets with their maps, a comparison tool and exercises. It can be saved to a phone for use in the field, with no network. In French.',
